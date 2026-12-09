@@ -1,0 +1,19 @@
+{
+  "name": "poe2filter-zh-data-export",
+  "private": true,
+  "type": "module",
+  "description": "Generate poe2filter-zh dictionaries from official PoE2 game data",
+  "scripts": {
+    "config": "node gen-config.mjs",
+    "export": "node node_modules/pathofexile-dat/dist/cli/run.js",
+    "build": "node build-official.mjs && node build-stats.mjs && node build-manifest.mjs",
+    "audit": "node audit.mjs",
+    "validate": "node ../../tools/validate-update.mjs",
+    "all": "node run.mjs"
+  },
+  "dependencies": {
+    "opencc-js": "^1.4.2",
+    "pathofexile-dat": "latest",
+    "pathofexile-dat-schema": "latest"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "startedAt": "2026-12-09T10:26:17.026Z",
+  "patch": "3.30.0.6",
+  "schemaDigest": "sha256:e0fb7662ce2bbdf1b600d042a0788abf5239a42a527acc4b2babd08b8a727b59",
+  "upstreamChanged": true,
+  "reasons": [
+    "首次探测：无本地上游状态"
+  ],
+  "force": false,
+  "dryRun": true,
+  "buildBefore": 1796800605724,
+  "steps": [],
+  "publish": false,
+  "reason": "dry-run",
+  "finishedAt": "2026-12-09T10:26:53.692Z"
+}

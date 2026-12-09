@@ -1,0 +1,165 @@
+/**
+ * audit.mjs — 差异 / 冲突 / 覆盖率稽核（只读，不改成品词条）
+ *
+ * 输出 tools/update/reports/latest.json，包含：
+ *   coverage   站点语料覆盖率（按路由）
+ *   conflicts  人工词条与官方新译不一致（需人工裁决）
+ *   missing    人工词条在官方数据中找不到（通常是站点自有文案）
+ *   gaps       官方有繁中但 sources.mjs 尚未接入的字段
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import { curatedColumns } from './sources.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(here, '../..');
+const read = (rel, fallback = null) => {
+  const p = path.join(ROOT, rel);
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : fallback;
+};
+
+const data = {
+  ui: read('data/ui.json', {}),
+  terms: read('data/terms.json', {}),
+  patterns: read('data/patterns.json', {}),
+  keep: read('data/keep-english.json', {}),
+  user: read('data/user-overrides.json', {}),
+  official: read('data/generated/official.json', null),
+  stats: read('data/generated/stats.json', null),
+};
+
+// 用无浏览器 stub 载入真实翻译引擎，保证覆盖率算法与线上一致。
+const noop = () => {};
+const sandbox = {
+  console: { log: noop, warn: noop, error: noop },
+  setTimeout, clearTimeout, navigator: {},
+  fetch: async () => ({ ok: true, json: async () => ({}) }),
+  MutationObserver: class { observe() {} disconnect() {} },
+  document: { readyState: 'loading', addEventListener: noop, body: null },
+  chrome: {
+    runtime: { getURL: (p) => p, onMessage: { addListener: noop } },
+    storage: { onChanged: { addListener: noop }, local: { get: (_k, cb) => cb({}), set: noop } },
+  },
+};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'content', 'translator.js'), 'utf8'), sandbox, {
+  filename: 'translator.js',
+});
+sandbox.__p2fDebug.buildIndexes(data);
+const translate = sandbox.__p2fDebug.translate;
+
+const corpus = read('tools/update/corpus.json', { routes: {} });
+const coverage = { routes: {}, total: 0, translated: 0, pct: 0, misses: [] };
+for (const [route, strings] of Object.entries(corpus.routes || {})) {
+  let hit = 0;
+  const routeMisses = [];
+  for (const s of strings) {
+    if (translate(s)) hit++;
+    else routeMisses.push(s);
+  }
+  coverage.routes[route] = { total: strings.length, translated: hit, pct: hit / strings.length };
+  coverage.total += strings.length;
+  coverage.translated += hit;
+  coverage.misses.push(...routeMisses.map((s) => ({ route, text: s })));
+}
+coverage.pct = coverage.total ? coverage.translated / coverage.total : 0;
+
+// 冲突：人工词条与官方新译对同一 EN key 给出不同中文。
+const conflicts = [];
+const officialLabels = data.official?.labels || {};
+const officialDesc = data.official?.descriptions || {};
+const officialExact = data.official?.exact || {};
+const manualPairs = [
+  ...Object.entries(data.ui?.labels || {}).map(([en, zh]) => ({ en, zh, source: 'ui.labels' })),
+  ...Object.entries(data.ui?.descriptions || {}).map(([en, zh]) => ({ en, zh, source: 'ui.descriptions' })),
+  ...Object.entries(data.terms?.exact || {}).map(([en, zh]) => ({ en, zh, source: 'terms.exact' })),
+];
+const userOverrides = new Set([
+  ...Object.keys(data.user?.labels || {}),
+  ...Object.keys(data.user?.terms || {}),
+  ...Object.keys(data.user?.phrases || {}),
+].map((k) => k.replace(/\s+/g, ' ').trim().toLowerCase()));
+
+for (const { en, zh, source } of manualPairs) {
+  const key = en.replace(/\s+/g, ' ').trim();
+  // 用户覆盖层已经裁决过的条目不再算“待裁决冲突”。
+  if (userOverrides.has(key.toLowerCase())) continue;
+  const official = officialLabels[key.toLowerCase()] || officialDesc[key] || officialExact[key];
+  if (!official || official === zh) continue;
+  conflicts.push({ en: key, manual: zh, official, source });
+}
+
+// 遗漏：人工词条在官方数据中找不到（站点自有文案，正常），列出供人工确认。
+const officialKeys = new Set([
+  ...Object.keys(officialLabels),
+  ...Object.keys(officialDesc).map((k) => k.toLowerCase()),
+  ...Object.keys(officialExact).map((k) => k.toLowerCase()),
+]);
+const missing = manualPairs
+  .filter(({ en }) => !officialKeys.has(en.replace(/\s+/g, ' ').trim().toLowerCase()))
+  .map(({ en, zh, source }) => ({ en, zh, source }));
+
+// 字段缺口：官方导出的表里有繁中但 sources.mjs 未路由的字段。
+const gaps = [];
+const enDir = path.join(here, 'tables', 'English');
+const twDir = path.join(here, 'tables', 'Traditional Chinese');
+if (fs.existsSync(enDir) && fs.existsSync(twDir)) {
+  const curated = curatedColumns();
+  const isCJK = (s) => /[\u3400-\u9fff\uf900-\ufaff]/.test(s);
+  const stripRefs = (s) => String(s || '').replace(/\[([^\]]+)\]/g, (_, x) => x.includes('|') ? x.split('|')[1] : x);
+  for (const file of fs.readdirSync(enDir).filter((f) => f.endsWith('.json'))) {
+    const table = file.replace(/\.json$/, '');
+    if (!fs.existsSync(path.join(twDir, file))) continue;
+    let enRows, twRows;
+    try {
+      enRows = JSON.parse(fs.readFileSync(path.join(enDir, file), 'utf8'));
+      twRows = JSON.parse(fs.readFileSync(path.join(twDir, file), 'utf8'));
+    } catch { continue; }
+    if (!Array.isArray(enRows) || !Array.isArray(twRows)) continue;
+    for (const col of Object.keys(enRows[0] || {})) {
+      if (curated.has(`${table}.*`) || curated.has(`${table}.${col}`)) continue;
+      let localized = 0;
+      const samples = [];
+      for (let i = 0; i < Math.min(enRows.length, twRows.length); i++) {
+        const ev = stripRefs(enRows[i]?.[col] || '').trim();
+        const zv = stripRefs(twRows[i]?.[col] || '').trim();
+        if (!ev || ev === zv || !/[A-Za-z]/.test(ev) || !isCJK(zv)) continue;
+        localized++;
+        if (samples.length < 2) samples.push(`${ev} → ${zv}`);
+      }
+      if (localized >= 3) gaps.push({ field: `${table}.${col}`, localized, samples });
+    }
+  }
+  gaps.sort((a, b) => b.localized - a.localized);
+}
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  patch: data.official?._meta?.patch || read('data/version.json', {})?.patch || '',
+  coverage,
+  conflicts,
+  missing,
+  gaps,
+  stats: {
+    officialLabels: Object.keys(officialLabels).length,
+    officialDescriptions: Object.keys(officialDesc).length,
+    officialExact: Object.keys(officialExact).length,
+    officialTemplates: data.stats?.count || 0,
+  },
+};
+
+const outDir = path.join(here, 'reports');
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, 'latest.json'), JSON.stringify(report, null, 2), 'utf8');
+
+console.log(`覆盖率：${coverage.translated}/${coverage.total} = ${(coverage.pct * 100).toFixed(1)}%`);
+for (const [route, v] of Object.entries(coverage.routes)) {
+  console.log(`  ${route}: ${v.translated}/${v.total} (${(v.pct * 100).toFixed(0)}%)`);
+}
+for (const m of coverage.misses) console.log(`  ✗ [${m.route}] ${m.text}`);
+console.log(`冲突 ${conflicts.length} 条 / 站点自有词条 ${missing.length} 条 / 未接入字段 ${gaps.length} 个`);
+for (const c of conflicts.slice(0, 20)) console.log(`  ! ${c.en}: ${c.manual} ↔ ${c.official}`);
+console.log(`报告：${path.relative(ROOT, path.join(outDir, 'latest.json'))}`);

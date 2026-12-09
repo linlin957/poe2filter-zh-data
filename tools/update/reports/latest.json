@@ -1,0 +1,2762 @@
+{
+  "generatedAt": "2026-12-09T10:26:16.944Z",
+  "patch": "reference-0.5.5.10",
+  "coverage": {
+    "routes": {
+      "home": {
+        "total": 24,
+        "translated": 24,
+        "pct": 1
+      },
+      "presets": {
+        "total": 10,
+        "translated": 10,
+        "pct": 1
+      },
+      "rules": {
+        "total": 10,
+        "translated": 10,
+        "pct": 1
+      },
+      "custom-rules": {
+        "total": 5,
+        "translated": 5,
+        "pct": 1
+      },
+      "settings": {
+        "total": 4,
+        "translated": 4,
+        "pct": 1
+      }
+    },
+    "total": 53,
+    "translated": 53,
+    "pct": 1,
+    "misses": []
+  },
+  "conflicts": [],
+  "missing": [
+    {
+      "en": "PoE 2 Filter - Path of Exile 2 Custom Loot Filter Generator",
+      "zh": "PoE 2 Filter - 《流放之路 2》自定義戰利品過濾器生成器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Loot Filter Rules - PoE 2 Filter",
+      "zh": "戰利品過濾器規則 - PoE 2 Filter",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Loot Filter Presets - PoE 2 Filter",
+      "zh": "戰利品過濾器預設 - PoE 2 Filter",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Welcome to PoE 2 Filter",
+      "zh": "歡迎使用 PoE 2 Filter",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Welcome to PoE 2 Filter, the custom loot filter generator for Path of Exile 2.",
+      "zh": "歡迎使用 PoE 2 Filter，這是《流放之路 2》的自定義戰利品過濾器生成器。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Looking for a Path of Exile 1 filter? Visit poe1filter.com instead.",
+      "zh": "在找《流放之路 1》的過濾器？請訪問 poe1filter.com。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Select where you are at in the game",
+      "zh": "選擇你當前的遊戲進度",
+      "source": "ui.labels"
+    },
+    {
+      "en": "This will set several Rules and an appropriate Tiering Mode for Currency and Uniques.",
+      "zh": "這將為你設置若干規則，以及通貨與傳奇的合適分級模式。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Campaign",
+      "zh": "劇情模式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Interludes",
+      "zh": "幕間",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Progressing Maps",
+      "zh": "推進異界地圖",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Early Endgame",
+      "zh": "終局前期",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Late Endgame",
+      "zh": "終局後期",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Very Late Endgame",
+      "zh": "終局末期",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Tiering Modes",
+      "zh": "分級模式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Adjust how strictly Currency, Uniques are tiered. You can further fine-tune this on the Tier List tabs.",
+      "zh": "調整通貨與傳奇的分級嚴格程度。你可以在各階梯列表頁籤中進一步微調。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Game Mode & Economy",
+      "zh": "遊戲模式與經濟",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Game Mode & Economy: Forbidden Rites Trade League (default)",
+      "zh": "遊戲模式與經濟：禁忌儀式交易聯盟（默認）",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Change",
+      "zh": "更改",
+      "source": "ui.labels"
+    },
+    {
+      "en": "More info",
+      "zh": "更多信息",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Forbidden Rites League",
+      "zh": "禁忌儀式聯盟",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Standard",
+      "zh": "標準模式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "For characters in the current Forbidden Rites league.",
+      "zh": "適用於當前禁忌儀式聯盟中的角色。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Softcore",
+      "zh": "普通模式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hardcore",
+      "zh": "專家模式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "For regular characters, which only lose some experience when they die.",
+      "zh": "適用於普通角色，死亡時只會損失部分經驗。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Trade",
+      "zh": "交易",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Solo-Self-Found (SSF)",
+      "zh": "獨狼自給自足（SSF）",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Currency and Uniques are tiered by what other players pay for them right now, updated automatically.",
+      "zh": "通貨與傳奇會根據其他玩家當前的出價自動分級。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Customize Styles",
+      "zh": "自定義樣式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Change Top-Tier Label Styles",
+      "zh": "更改頂級標籤樣式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Transparent Gold",
+      "zh": "透明金幣",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Customize Label Styles",
+      "zh": "自定義標籤樣式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hold Alt",
+      "zh": "按住 Alt",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Tiered label Styles",
+      "zh": "分級標籤樣式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Tiered Label Styles",
+      "zh": "分級標籤樣式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Change the visual style of Top-Tier Currency, Unique and Chance Base item labels so they stand out more. You can further customize this on the Cosmetic tab.",
+      "zh": "更改頂級通貨、傳奇與機會底材物品標籤的視覺樣式，讓它們更醒目。你可以在外觀頁籤中進一步自定義。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Adjust the visual style of Top-Tier Currency, Uniques and Gold, and set the default label size. Further customize this on the Cosmetic tab.",
+      "zh": "調整頂級通貨、傳奇與金幣的視覺樣式，並設置默認標籤大小。你可以在外觀頁籤中進一步自定義。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Label Colors",
+      "zh": "標籤顏色",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Default",
+      "zh": "默認",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Accent, Neutral",
+      "zh": "強調、中性",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Accent, Tiered",
+      "zh": "強調、分級",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Label Sizes",
+      "zh": "標籤大小",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Larger",
+      "zh": "更大",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Increasing",
+      "zh": "遞增",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Starting Tier",
+      "zh": "起始階級",
+      "source": "ui.labels"
+    },
+    {
+      "en": "B-Tier",
+      "zh": "B 階",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Default Size",
+      "zh": "默認大小",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Endgame Content",
+      "zh": "終局內容",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Show All Restricted Uniques",
+      "zh": "顯示所有限定傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Show Low-Value Uniques",
+      "zh": "顯示低價值傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Show Chance Bases",
+      "zh": "顯示機會底材",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Select your class",
+      "zh": "選擇你的職業",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Leveling Weapons & Armour",
+      "zh": "練級武器與護甲",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Leveling Weapons",
+      "zh": "練級武器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Leveling Armour",
+      "zh": "練級護甲",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Include shields",
+      "zh": "包含盾牌",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Include Shields",
+      "zh": "包含盾牌",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Specify per slot",
+      "zh": "按槽位指定",
+      "source": "ui.labels"
+    },
+    {
+      "en": "All (default)",
+      "zh": "全部（默認）",
+      "source": "ui.labels"
+    },
+    {
+      "en": "(?)",
+      "zh": "（?）",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Presets",
+      "zh": "預設",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Rules",
+      "zh": "規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Tier Lists",
+      "zh": "階梯列表",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Custom Rules",
+      "zh": "自定義規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Cosmetic",
+      "zh": "外觀",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Preview",
+      "zh": "預覽",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Settings",
+      "zh": "設置",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Changelog",
+      "zh": "更新日誌",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Active filter",
+      "zh": "當前過濾器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Loading...",
+      "zh": "加載中…",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Filter Output",
+      "zh": "過濾器輸出",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Import",
+      "zh": "導入",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Select game folder",
+      "zh": "選擇遊戲文件夾",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Log in to Sync",
+      "zh": "登錄以同步",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Copy to Clipboard",
+      "zh": "複製到剪貼板",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Reset",
+      "zh": "重置",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Save to file",
+      "zh": "保存到文件",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Take a Tour",
+      "zh": "開始導覽",
+      "source": "ui.labels"
+    },
+    {
+      "en": "We'll guide you through the different sections of the Rules tab.",
+      "zh": "我們將帶你瞭解規則頁籤的各個部分。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "< Previous",
+      "zh": "‹ 上一步",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Next >",
+      "zh": "下一步 ›",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Rules Structure",
+      "zh": "規則結構",
+      "source": "ui.labels"
+    },
+    {
+      "en": "General",
+      "zh": "常規",
+      "source": "ui.labels"
+    },
+    {
+      "en": "None",
+      "zh": "無",
+      "source": "ui.labels"
+    },
+    {
+      "en": "All",
+      "zh": "全部",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Good",
+      "zh": "優良",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Excellent",
+      "zh": "卓越",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Rare",
+      "zh": "稀有",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Magic",
+      "zh": "魔法",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Diff.",
+      "zh": "差異",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Until Area Level",
+      "zh": "直到區域等級",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Multiplier",
+      "zh": "倍率",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Except",
+      "zh": "排除",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Max tiers",
+      "zh": "最大階級數",
+      "source": "ui.labels"
+    },
+    {
+      "en": "iLvl",
+      "zh": "物品等級",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Of Quality",
+      "zh": "帶品質",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Show",
+      "zh": "顯示",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide",
+      "zh": "隱藏",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Highlight",
+      "zh": "高亮",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hidden Below",
+      "zh": "低於以下數量隱藏",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Add Weapon Type",
+      "zh": "添加武器類型",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Add Armour Type",
+      "zh": "添加護甲類型",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Add Jewellery Type",
+      "zh": "添加飾品類型",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Add Jewel Type",
+      "zh": "添加珠寶類型",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Add Flask Type",
+      "zh": "添加藥劑類型",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Add new Favourite Currency Type",
+      "zh": "添加新的偏好通貨類型",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Add Identified Item Configuration",
+      "zh": "添加已鑑定物品配置",
+      "source": "ui.labels"
+    },
+    {
+      "en": "What's next?",
+      "zh": "接下來做什麼？",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Filter syntax",
+      "zh": "過濾器語法",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Write your own rules",
+      "zh": "編寫你自己的規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "official page",
+      "zh": "官方頁面",
+      "source": "ui.labels"
+    },
+    {
+      "en": "wiki page",
+      "zh": "維基頁面",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Importing a filter",
+      "zh": "導入過濾器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "From a file, the clipboard or a share link",
+      "zh": "從文件、剪貼板或分享鏈接導入",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Master filters & skins",
+      "zh": "主過濾器與皮膚",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Followed Filters",
+      "zh": "關注的過濾器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Skin Gallery",
+      "zh": "皮膚畫廊",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Filter Gallery",
+      "zh": "過濾器畫廊",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Create New Skin",
+      "zh": "創建新皮膚",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Follow Filter",
+      "zh": "關注過濾器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Cosmetic & Custom Rules",
+      "zh": "外觀與自定義規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Currency Rules",
+      "zh": "通貨規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Map Rules",
+      "zh": "地圖規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Uniques & Chance Bases Rules",
+      "zh": "傳奇與機會底材規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Other Rules",
+      "zh": "其他規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Various Rules",
+      "zh": "雜項規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Gem Rules",
+      "zh": "寶石規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "General Partial Rules",
+      "zh": "常規局部規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Crafting Base Rules",
+      "zh": "製作底材規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Other Crafting Base Rules",
+      "zh": "其他製作底材規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Item Rules",
+      "zh": "已鑑定物品規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Excellent Identified Item Rules",
+      "zh": "卓越已鑑定物品規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Good Identified Item Rules",
+      "zh": "優良已鑑定物品規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Restricted Mod Identified Item Rules",
+      "zh": "限定詞綴已鑑定物品規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Gear Highlight Rules",
+      "zh": "偏好裝備高亮規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Gear Rules",
+      "zh": "偏好裝備規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Jewellery Highlight Rules",
+      "zh": "偏好飾品高亮規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Jewellery Highlight Rules",
+      "zh": "飾品高亮規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Leveling Gear Rules",
+      "zh": "練級裝備規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Other Gear Rules",
+      "zh": "其他裝備規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Socketed & Quality Gear Rules",
+      "zh": "插槽與品質裝備規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Remaining Gear Rules",
+      "zh": "其餘裝備規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Jewellery & Flask Rules",
+      "zh": "偏好飾品與藥劑規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Other Jewellery & Flask Rules",
+      "zh": "其他飾品與藥劑規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Remaining Jewellery & Flask Rules",
+      "zh": "其餘飾品與藥劑規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Cluster Jewel Base Rules",
+      "zh": "星團珠寶底材規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Tiered Currency Rules",
+      "zh": "分級通貨規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Attack Weapons",
+      "zh": "已鑑定攻擊武器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Caster Weapons",
+      "zh": "已鑑定施法武器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Quivers",
+      "zh": "已鑑定箭袋",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Life Armour",
+      "zh": "已鑑定生命護甲",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Energy Shield Armour",
+      "zh": "已鑑定能量護盾護甲",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Jewellery",
+      "zh": "已鑑定飾品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Jewels",
+      "zh": "已鑑定珠寶",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Time-Lost Jewels",
+      "zh": "已鑑定失落時光珠寶",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Uniques & Chance Bases",
+      "zh": "傳奇與機會底材",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Unique Tiering Mode",
+      "zh": "傳奇分級模式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Class-specific Uniques",
+      "zh": "職業專屬傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Endgame Content",
+      "zh": "偏好終局內容",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Valuable Uniques",
+      "zh": "有價值的傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Excellent Uniques",
+      "zh": "卓越傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Good Uniques",
+      "zh": "優良傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Potential Uniques",
+      "zh": "潛力傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Restricted Uniques",
+      "zh": "限定傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Restricted Uniques",
+      "zh": "偏好限定傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Special Uniques",
+      "zh": "特殊傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Exceptional Uniques",
+      "zh": "特級傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Vaal Mod Uniques",
+      "zh": "瓦爾斯詞綴傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Vaal Uniques",
+      "zh": "瓦爾斯傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Remaining Uniques",
+      "zh": "其餘傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Small Disenchant Uniques",
+      "zh": "小型分解傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Other Uniques",
+      "zh": "其他傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide All Remaining Uniques",
+      "zh": "隱藏其餘所有傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Chance Bases",
+      "zh": "機會底材",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Chance Bases",
+      "zh": "偏好機會底材",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Potential Chance Bases",
+      "zh": "潛力機會底材",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Other Items",
+      "zh": "其他物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Trial of the Sekhemas Relics",
+      "zh": "塞克瑪斯試煉遺物",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Trial of the Sekhemas Keys",
+      "zh": "塞克瑪斯試煉鑰匙",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Rare Waystones",
+      "zh": "稀有異界石",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Other Waystones",
+      "zh": "其他異界石",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Equipment",
+      "zh": "偏好裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Weapons",
+      "zh": "偏好武器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Armour",
+      "zh": "偏好護甲",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Jewellery",
+      "zh": "偏好飾品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Jewels",
+      "zh": "偏好珠寶",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Flasks and Charms",
+      "zh": "偏好藥劑與護符",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Other Equipment",
+      "zh": "其他裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Unidentified Items",
+      "zh": "未鑑定物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Item Categories",
+      "zh": "已鑑定物品類別",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Item Configurations",
+      "zh": "已鑑定物品配置",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Custom Items",
+      "zh": "已鑑定自定義物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified Gear",
+      "zh": "已鑑定裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide All other non-Unique Identified Equipment",
+      "zh": "隱藏其餘所有非傳奇已鑑定裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Including Corrupted",
+      "zh": "包含汙染物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Crafting Bases",
+      "zh": "製作底材",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Special Equipment",
+      "zh": "特殊裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Remaining Equipment",
+      "zh": "其餘裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Special Gear",
+      "zh": "特殊裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Double-Anointed Amulets",
+      "zh": "雙塗油項鍊",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Excellent Special Jewellery",
+      "zh": "卓越特殊飾品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Remaining Special Jewellery",
+      "zh": "其餘特殊飾品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Huge Stacks",
+      "zh": "巨型堆疊",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Large Stacks",
+      "zh": "大型堆疊",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Scrolls of Wisdom",
+      "zh": "隱藏知識卷軸",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Currency",
+      "zh": "隱藏通貨",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Regular Runes",
+      "zh": "隱藏普通符文",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Uncut Gems",
+      "zh": "隱藏未切割寶石",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Promote Forced-Hidden",
+      "zh": "提升強制隱藏物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Never promote",
+      "zh": "從不提升",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Favourite Currency",
+      "zh": "偏好通貨",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Stacked Currency",
+      "zh": "堆疊通貨",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Force-Hide Currency",
+      "zh": "強制隱藏通貨",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Currency Tiering Mode",
+      "zh": "通貨分級模式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Currency Stack Promotion",
+      "zh": "通貨堆疊升階",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Economy",
+      "zh": "經濟模式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "SSF",
+      "zh": "獨狼（SSF）",
+      "source": "ui.labels"
+    },
+    {
+      "en": "League",
+      "zh": "聯盟",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Rare Gear",
+      "zh": "稀有裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Magic Gear",
+      "zh": "魔法裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Normal Gear",
+      "zh": "普通裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Rare Jewellery",
+      "zh": "稀有飾品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Magic Jewellery",
+      "zh": "魔法飾品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Magic Flasks",
+      "zh": "魔法藥劑",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Show All Identified Items",
+      "zh": "顯示所有已鑑定物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Rare Items",
+      "zh": "稀有物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Socketed Gear",
+      "zh": "有插槽的裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Quality Martial Weapons",
+      "zh": "高品質軍用武器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Quality Caster Weapons",
+      "zh": "高品質施法武器",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Quality Shields and Armour",
+      "zh": "高品質盾牌與護甲",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Quality Flasks",
+      "zh": "高品質藥劑",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Quality Charms",
+      "zh": "高品質護符",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Staves, Sceptres and Wands.",
+      "zh": "長杖、權杖和法杖。",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Rares to Disenchant or sell",
+      "zh": "用於分解或出售的稀有物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Leveling Flasks",
+      "zh": "練級藥劑",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Leveling Gold",
+      "zh": "練級金幣",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Leveling Verisium",
+      "zh": "練級維裡森",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Disenchanting, Selling & Salvaging Gear",
+      "zh": "分解、出售與拆解裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Auto-Scaling Leveling Items",
+      "zh": "自動縮放練級物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Between Area Levels",
+      "zh": "區域等級區間",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Ignore Level Difference for Special Base Types",
+      "zh": "特殊底材忽略等級差",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Always show Magic & Rare Boots",
+      "zh": "始終顯示魔法與稀有鞋子",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Always show Rares",
+      "zh": "始終顯示稀有物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Remaining Gear",
+      "zh": "隱藏其餘裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide All Remaining Non-Unique Gear",
+      "zh": "隱藏其餘所有非傳奇裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Remaining Jewellery",
+      "zh": "隱藏其餘飾品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Remaining Amulets by Rarity",
+      "zh": "按稀有度隱藏其餘項鍊",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Remaining Rings by Rarity",
+      "zh": "按稀有度隱藏其餘戒指",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Remaining Belts by Rarity",
+      "zh": "按稀有度隱藏其餘腰帶",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Remaining Jewels by Rarity",
+      "zh": "按稀有度隱藏其餘珠寶",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide Remaining Flasks and Charms",
+      "zh": "隱藏其餘藥劑與護符",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide remaining non-Unique Life Flasks",
+      "zh": "隱藏其餘非傳奇生命藥劑",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide remaining non-Unique Mana Flasks",
+      "zh": "隱藏其餘非傳奇魔力藥劑",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Hide remaining non-Unique Charms",
+      "zh": "隱藏其餘非傳奇護符",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Excellent Exceptional Quality Gear",
+      "zh": "卓越特級品質裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Excellent Exceptional Socketed Gear",
+      "zh": "卓越特級插槽裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "iLevel 82 Normal Gear",
+      "zh": "物品等級 82 普通裝備",
+      "source": "ui.labels"
+    },
+    {
+      "en": "iLevel 81",
+      "zh": "物品等級 81",
+      "source": "ui.labels"
+    },
+    {
+      "en": "High iLevel Normal Charms",
+      "zh": "高物品等級普通護符",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Excellent Jewellery",
+      "zh": "卓越飾品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Tier Lists, Custom Rules & Customize Styles",
+      "zh": "階梯列表、自定義規則與自定義樣式",
+      "source": "ui.labels"
+    },
+    {
+      "en": "That's it, you've completed the tour of the Rules tab!",
+      "zh": "導覽到此結束，你已完成規則頁籤的導覽！",
+      "source": "ui.labels"
+    },
+    {
+      "en": "F/Q/R Rules",
+      "zh": "F/Q/R 規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "P Presets",
+      "zh": "P 預設",
+      "source": "ui.labels"
+    },
+    {
+      "en": "S/O Cosmetic",
+      "zh": "S/O 外觀",
+      "source": "ui.labels"
+    },
+    {
+      "en": "C Custom Rules",
+      "zh": "C 自定義規則",
+      "source": "ui.labels"
+    },
+    {
+      "en": "T Tier Lists",
+      "zh": "T 階梯列表",
+      "source": "ui.labels"
+    },
+    {
+      "en": "G Gear Tiers",
+      "zh": "G 裝備階級",
+      "source": "ui.labels"
+    },
+    {
+      "en": "U Uniques",
+      "zh": "U 傳奇",
+      "source": "ui.labels"
+    },
+    {
+      "en": "B Chance Bases",
+      "zh": "B 機會底材",
+      "source": "ui.labels"
+    },
+    {
+      "en": "J Jewellery",
+      "zh": "J 飾品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "I Items",
+      "zh": "I 物品",
+      "source": "ui.labels"
+    },
+    {
+      "en": "M Mods",
+      "zh": "M 詞綴",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Uncorrupted",
+      "zh": "未汙染",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Mirrored",
+      "zh": "已鏡像",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Identified",
+      "zh": "已鑑定",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Unidentified",
+      "zh": "未鑑定",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Vendor",
+      "zh": "商人",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Salvage",
+      "zh": "拆解",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Disenchant",
+      "zh": "分解",
+      "source": "ui.labels"
+    },
+    {
+      "en": "Leveling Gear will only show items for your character, and only the best Base Types for the Area you're in. Magic and Rare items or items with at least the specified linked sockets will remain visible for longer.",
+      "zh": "練級裝備只會顯示適合你職業的物品，以及當前區域等級下最好的底材。魔法與稀有物品，或至少擁有指定連線數的物品，會保留顯示更久。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Also configure which items you want to keep showing to vendor for Currency salvage for Currency or sell for Gold.",
+      "zh": "也可以設置哪些物品要持續顯示，以便賣給商人換取通貨或金幣。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Tip: Highlights & Tiers. Filter rules can Show, Hide or Highlight items. Highlighting means that an item will receive both a colored Beam and Minimap Icon.",
+      "zh": "提示：高亮與階級。過濾器規則可以顯示、隱藏或高亮物品。高亮表示物品會同時獲得彩色光柱和小地圖圖標。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "The Highlight color reflects the item's tier, based on its value: White for D-Tier, Yellow for C-Tier, Orange for B-Tier, Red for A-Tier, all the way up to Purple for S-Tier.",
+      "zh": "高亮顏色反映物品依據價值劃分的階級：白色為 D 階、黃色為 C 階、橙色為 B 階、紅色為 A 階，最高紫色為 S 階。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You can configure these colors & styles later, on the Cosmetic tab.",
+      "zh": "你可以在外觀頁籤中稍後調整這些顏色與樣式。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Show and highlight items specifically useful throughout the campaign and early maps, and items to salvage for Currency.",
+      "zh": "顯示並高亮在劇情模式與前期地圖中特別有用的物品，以及可拆解為通貨的物品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "These filters automatically scale the items shown based on the Area Level, to only show items that are still useful at the current Area Level.",
+      "zh": "這些規則會根據區域等級自動調整顯示的物品，只顯示在當前區域等級下仍然有用的物品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Shows gear which is potentially useful while leveling through the campaign; optionally of the specified Weapon Class or Armour Defence Type. Using the button, you can specify if and how different types of gear are shown, and how large the level difference between the Area Level and the Drop Level of the item is allowed to be.",
+      "zh": "顯示劇情練級過程中可能有用的裝備；可限定武器類別或護甲防禦類型。通過按鈕可指定各類裝備的顯示方式，以及區域等級與物品掉落等級之間允許的最大差距。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Normal gear is shown with a Drop Level of maximum 5 levels below the Area Level. Magic gear is shown with a Drop Level of maximum 10 levels below the Area Level. Rare gear is shown with a Drop Level of maximum 20 levels below the Area Level.",
+      "zh": "普通裝備的掉落等級最多比區域等級低 5 級時顯示；魔法裝備最多低 10 級；稀有裝備最多低 20 級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "All Caster Weapons (Wands, Sceptres, Staves) and Quivers will be shown regardless of Drop Level.",
+      "zh": "所有施法武器（法杖、權杖、長杖）與箭袋都會顯示，不受掉落等級限制。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "All Magic and Rare Boots will be shown regardless of Defence Type and Drop Level until Area Level 20.",
+      "zh": "在區域等級 20 之前，所有魔法與稀有鞋子都會顯示，不受防禦類型與掉落等級限制。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "When enabled, on the Gear Tier List tab you can simulate which items would be shown as Normal, Magic, Rare, or potentially Hidden.",
+      "zh": "啟用後，你可以在裝備階梯列表頁籤中模擬哪些物品會顯示為普通、魔法、稀有，或可能被隱藏。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "All Rares of any type are shown until Area Level 5.",
+      "zh": "在區域等級 5 之前，所有類型的稀有物品都會顯示。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Starter weapons in The Riverbank are never hidden.",
+      "zh": "河岸區域的初始武器永遠不會被隱藏。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Set a starting Area Level below where you are currently at, to reduce the filter output size.",
+      "zh": "設置一個低於當前進度的起始區域等級，以減小過濾器輸出體積。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Set a maximum Area Level after which no more Leveling Gear must be shown and you will switch to 'Favourite Equipment' or only 'Other Equipment' filters.",
+      "zh": "設置最高區域等級，超過後不再顯示練級裝備，改用“偏好裝備”或僅“其他裝備”規則。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "If disabled, Rare leveling gear will not be shown, unless by other rules.",
+      "zh": "關閉後，稀有練級裝備將不顯示，除非被其他規則顯示。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "If disabled, Magic leveling gear will not be shown, unless by other rules.",
+      "zh": "關閉後，魔法練級裝備將不顯示，除非被其他規則顯示。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "If disabled, Normal leveling gear will not be shown, unless by other rules.",
+      "zh": "關閉後，普通練級裝備將不顯示，除非被其他規則顯示。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "The Base Types of Caster Weapons (Wands, Sceptres, Staves) and Quivers don't have inherent damage or defence stats which scale with their Drop Level, so they remain relevant longer — even until endgame.",
+      "zh": "施法武器（法杖、權杖、長杖）與箭袋的底材沒有隨掉落等級成長的固有傷害或防禦屬性，因此它們更長時間保持價值，甚至延續到終局。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "If enabled, these items will always be shown, regardless of their Drop Level.",
+      "zh": "啟用後，這些物品將始終顯示，不受掉落等級限制。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "During League Start, Movement Speed on Boots is more important than their Defence Type and value. Be sure to always check the Armour Vendor in town for them. Additionally, this option shows all Magic and Rare Boots you encounter, regardless of their Defence Type and Drop Level, so you can identify them in search for Movement Speed.",
+      "zh": "聯盟開荒期間，鞋子的移動速度比防禦類型和數值更重要。記得隨時查看城鎮裡的護甲商人。此選項還會顯示你遇到的所有魔法與稀有鞋子，不受防禦類型與掉落等級限制，方便你尋找帶移動速度的鞋子。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Disable once you have found a good pair.",
+      "zh": "找到合適的鞋子後即可關閉。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Shows all Rares of any type in the first areas, regardless of their class, Defence Type and Drop Level.",
+      "zh": "在最初的區域中顯示所有類型的稀有物品，不受職業、防禦類型與掉落等級限制。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "The following flask types will be hidden automatically by the Area Level:",
+      "zh": "以下藥劑類型會根據區域等級自動隱藏：",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "The following gold stacks will be hidden & highlighted automatically by the Area Level:",
+      "zh": "以下金幣堆疊會根據區域等級自動隱藏與高亮：",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "The following Verisium stacks will be hidden & highlighted automatically by the Area Level:",
+      "zh": "以下維裡森堆疊會根據區域等級自動隱藏與高亮：",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "When this is enabled, you cannot use the 'Hide Remaining Flasks' filters.",
+      "zh": "啟用此選項後，無法使用“隱藏其餘藥劑”規則。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "When this is enabled, you cannot use the 'Hide Gold' filter.",
+      "zh": "啟用此選項後，無法使用“隱藏金幣”規則。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "When this is enabled, you cannot use the 'Hide Verisium' filter.",
+      "zh": "啟用此選項後，無法使用“隱藏維裡森”規則。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Rare items are Disenchanted into 1 (or 2, for 6 mods) Regal Shard. Magic items are Disenchanted into 1 Transmutation Shard.",
+      "zh": "稀有物品可分解為 1 個（6 詞綴時為 2 個）帝王碎片，魔法物品可分解為 1 個蛻變碎片。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Alternatively, these items can be sold at any NPC vendor for Gold. You typically only want to pick up smaller ones, as to not fill up your inventory too quickly.",
+      "zh": "或者也可以把這些物品賣給任意 NPC 商人換取金幣。通常只建議撿體積較小的，以免背包很快被佔滿。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "At the core of any filter is Tiered Currency. Currency is divided into tiers automatically based on its value. On the Currency Tier List tab, you can see and change which Currency belongs to which Tier in detail.",
+      "zh": "任何過濾器的核心都是通貨分級。通貨會根據價值自動分級。在通貨階梯列表頁籤中，你可以查看並詳細修改各種通貨所屬的階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Under General, you can review or change your Economy and the Tiering Mode, which determines the thresholds of the currency tiers.",
+      "zh": "在“常規”中，你可以查看或修改經濟模式與分級模式，它們決定各通貨階級的閾值。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "The Favourite Currency group allows you to promote (move up in value or tier) certain types of Currency that you consider more valuable than their market value would suggest.",
+      "zh": "偏好通貨分組可以提升（提高價值或階級）你認為比市價更有價值的通貨。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Force-Hide Currency allows you to override the value-based Currency tiering, or specify how to hide/show/highlight Gold.",
+      "zh": "強制隱藏通貨可以覆蓋基於價值的分級，或指定如何隱藏、顯示、高亮金幣。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Stacks of currency are promoted to a higher tier when the stack's total value reaches that tier's threshold. Required sizes snap to fixed buckets of 3, 5, 10, or 20. The Currency Stack Promotion setting in the General group lets you control how many tiers a stack can jump.",
+      "zh": "當堆疊的總價值達到某個階級的閾值時，通貨堆疊會提升到更高階級。所需數量按 3、5、10 或 20 的固定檔位計算。“常規”中的通貨堆疊升階設置可控制單次最多跨越多少階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Configure which Currency to show, how to divide them into tiers, and how to handle stacks of currency and gold.",
+      "zh": "設置顯示哪些通貨、如何分級，以及如何處理通貨與金幣堆疊。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Configure the economy and how currency is divided into tiers.",
+      "zh": "設置經濟模式以及通貨的分級方式。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Select the Game Mode (League, Hardcore League, Standard, Hardcore Standard) you play in, which determines the values of Currency and Uniques. Use 'Fixed (SSF)' if you do not want to follow any economy.",
+      "zh": "選擇你所玩的遊戲模式（聯盟、專家聯盟、標準、專家標準），它決定通貨與傳奇的價值。若不想跟隨任何市場經濟，請選擇“固定（獨狼）”。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "This determines how Currency is divided into tiers, by changing the cutoff values for each of the tiers. Define your own Tiering Mode or review and customize which currency is in which tier on the Currency Tier List tab.",
+      "zh": "通過更改各階級的分界線，決定通貨如何分級。你可以自定義分級模式，或在通貨階梯列表頁籤中查看與調整各通貨所屬階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Stacks of currency are promoted to a higher tier when the stack's total value (stack size × item value) reaches that tier's threshold. Required stack sizes snap to buckets of 3, 5, 10 or 20. Max tiers limits how many tiers a single stack can be promoted.",
+      "zh": "當堆疊總價值（數量 × 單個價值）達到某階級閾值時，通貨堆疊會升至更高階級。所需數量按 3、5、10 或 20 的檔位計算。最大階級數限制單個堆疊最多提升多少階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Stacked Currency like Gold uses its own fixed stack sizes, configured below.",
+      "zh": "金幣等堆疊通貨使用獨立的固定堆疊數量，可在下方設置。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Currency you forced into F-Tier is not promoted by its value; use 'Promote Forced-Hidden' under Force-Hide Currency for that instead.",
+      "zh": "被你強制歸入 F 階的通貨不會按價值提升；如需提升，請使用“強制隱藏通貨”下的“提升強制隱藏物品”。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You might consider certain currency more valuable than their market price would suggest. Reasons might include:",
+      "zh": "你可能認為某些通貨比市價更有價值，原因可能包括：",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You use the currency yourself regularly for crafting",
+      "zh": "你自己經常用它來製作裝備",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "It's more liquid on the market",
+      "zh": "它在市場上更容易變現",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You're running that type of content and sell everything in bulk",
+      "zh": "你在刷那類內容，會批量出售所有產出",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Here you can boost the tier of these types of currency, through a value multiplier, tier promotion, or by just forcing them to be at least visible.",
+      "zh": "在這裡你可以通過價值倍率、階級提升，或強制至少顯示，來提高這些通貨的階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Under Cosmetics → Hidden Items you can choose which hidden currency stays full size when holding Alt, and which is shown small and transparent. Force Visible still shows them all the time.",
+      "zh": "在外觀 → 隱藏物品中，你可以選擇按住 Alt 時哪些隱藏通貨保持完整大小、哪些以小而透明的方式顯示。“強制顯示”則會始終顯示它們。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Rules which have a gold line in front were automatically generated from your Endgame Content Preset.",
+      "zh": "前面帶金色橫線的規則是由你的終局內容預設自動生成的。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "These currencies drop in large stacks and are tiered by their stack size instead of through the Currency Tier List.",
+      "zh": "這些通貨以大堆疊掉落，按堆疊數量分級，而不通過通貨階梯列表。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Normal stacks are everything between the large and small stacks. Click a style icon to change how that stack size is displayed.",
+      "zh": "普通堆疊指大型與小型堆疊之間的數量。點擊樣式圖標可更改該堆疊數量的顯示方式。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Hidden small stacks are shown small and transparent by default. You can turn this off on the Currency Cosmetics tab.",
+      "zh": "隱藏的小型堆疊默認以小而透明的方式顯示。你可以在通貨外觀頁籤中關閉此行為。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Gold stacks are managed by Leveling Gold settings.",
+      "zh": "金幣堆疊由練級金幣設置管理。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Verisium stacks are managed by Leveling Verisium settings.",
+      "zh": "維裡森堆疊由練級維裡森設置管理。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Currency gets divided into Drop Tiers based on their (market or fixed) value, which will automatically highlight, show or hide them. You can see and change this on the Currency Tier List tab.",
+      "zh": "通貨會根據其（市場或固定）價值劃分為掉落階級，並自動高亮、顯示或隱藏。你可以在通貨階梯列表頁籤中查看與修改。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "The settings in this section allow you to override that. Hiding Currency through any of these filters will force them to be displayed as F-Tier, which is hidden by default.",
+      "zh": "本部分設置可以覆蓋上述行為。通過這些規則隱藏的通貨會被強制歸為 F 階，默認隱藏。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Stacks of these currencies can still be promoted at fixed stack sizes using 'Promote Forced-Hidden' below.",
+      "zh": "這些通貨的堆疊仍可通過下方的“提升強制隱藏物品”按固定數量提升。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "On the Currency Tier List tab you can specify in detail which currency belongs to which tier, and on the Currency Cosmetics tab you can specify how items in that tier should be displayed.",
+      "zh": "在通貨階梯列表頁籤中可詳細指定各通貨所屬階級；在通貨外觀頁籤中可指定該階級物品的顯示方式。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Hides all Regular (Tiered) Runes (Lesser, Normal and Greater).",
+      "zh": "隱藏所有普通（分級）符文（低級、普通與高級）。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Uncut Skill, Spirit and Support gems are tiered by their value. Here you can easily specify to hide gems of and below a certain level. The level specified is the maximum level that will be hidden. Leave an input field empty to not hide gems of that type.",
+      "zh": "未切割的技能、精魂與輔助寶石按價值分級。你可以在這裡按等級隱藏寶石，填寫的等級為將被隱藏的最高等級。留空則不隱藏該類型寶石。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Currency you manually forced into F-Tier (through the rules above or by manually moving them to the F-Tier) can no longer be automatically promoted based on its value. Instead, you can still promote them at these fixed stack sizes. Note that the 'Never Promote' rule below takes precedence.",
+      "zh": "通過上方規則或手動移到 F 階而強制歸入 F 階的通貨，不再按價值自動提升。但你仍可通過這些固定堆疊數量提升它們。注意下方的“從不提升”規則優先。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Requires 'Currency Stack Promotion' in the General group to be enabled.",
+      "zh": "需要啟用“常規”中的“通貨堆疊升階”。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Stacks of these currencies will never be promoted to a higher tier. If they are hidden (automatically by their value or because you manually forced them to be hidden), they will always remain hidden, regardless of their stack size.",
+      "zh": "這些通貨的堆疊永遠不會提升到更高階級。如果它們被隱藏（因價值自動隱藏或你手動強制隱藏），無論堆疊數量多少都會保持隱藏。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "This is especially useful in SSF when you know you will never care about a certain currency.",
+      "zh": "這在獨狼模式中尤其有用，因為你明確知道永遠不會用到某種通貨。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Decide which Unique items to highlight.",
+      "zh": "決定高亮哪些傳奇物品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Also Unique items — or rather, their Base Types — are divided into tiers based on their potential value. You have plenty of options to configure which ones you're interested in, and which ones you want to hide.",
+      "zh": "傳奇物品（更準確地說是它們的底材）也會按潛在價值分級。你可以自由選擇關注哪些、隱藏哪些。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Tip: Hiding Uniques. Enabling these rules will highlight these uniques. Disabling them will, by default, not hide them: they will still get shown, just not highlighted. This is confirmed by the icon next to the Rule name. To hide any uniques from disabled rules, enable 'Hide All Remaining Uniques'. To confirm this, the tool will show a icon instead.",
+      "zh": "提示：隱藏傳奇。啟用這些規則會高亮對應傳奇。關閉規則默認不會隱藏它們，只是取消高亮，規則名稱旁的圖標會顯示這一狀態。若要隱藏已關閉規則中的傳奇，請啟用“隱藏其餘所有傳奇”，屆時圖標會相應改變。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "If you're just running maps and not doing any bosses, for instance, you can safely hide all 'Good Drop-Restricted Uniques'. Don't forget to press Alt whenever you do occasionally kill a boss!",
+      "zh": "例如，如果你只是刷地圖而不打 Boss，可以放心隱藏所有“優良限定掉落傳奇”。偶爾打 Boss 時記得按住 Alt！",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "This determines how Uniques are divided into tiers, by changing the cutoff values for each of the tiers. Define your own Tiering Mode or review and customize which uniques is in which tier on the Uniques Tier List tab.",
+      "zh": "通過更改各階級的分界線決定傳奇如何分級。你可以自定義分級模式，或在傳奇階梯列表頁籤中查看與調整各傳奇所屬階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Class-specific Uniques are cheap but often-used uniques by the specified class. They are styled as Potential Uniques. Good for SSF and when you don't want to show All Uniques.",
+      "zh": "職業專屬傳奇是價格便宜但指定職業常用的傳奇，會以“潛力傳奇”樣式顯示。適合獨狼模式，或不想顯示所有傳奇時使用。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Head over to the Uniques Tier List tab to move them to the desired tier.",
+      "zh": "前往傳奇階梯列表頁籤，將它們移動到想要的階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Select which endgame content you occasionally engage with. This ensures that valuable drop-restricted uniques from this content will stay highlighted. Restricted Uniques are Base Types where all the valuable Uniques are 'Restricted' drops, i.e. they can only drop from a given Boss, area, mechanic, be crafted,... If you find these during general Mapping, they are guaranteed not to be valuable.",
+      "zh": "選擇你偶爾會玩的終局內容，確保這些內容中限定掉落的有價值傳奇保持高亮。限定傳奇指所有有價值版本都只能從特定 Boss、區域、機制或製作中獲得的底材；普通刷圖時撿到它們基本沒有價值。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Hover over the dropped item to see which Unique it is, and check whether it is a valuable one by pasting it in the tool or by looking it up on the Uniques Tier List tab. Alternatively, use a price checker like Awakened Trade Exiled Exchange 2 after picking it up.",
+      "zh": "將鼠標懸停在掉落物品上查看它是哪件傳奇，並把它粘貼到本工具或到傳奇階梯列表頁籤查詢是否有價值。撿起後也可以使用 Awakened Trade、Exiled Exchange 2 等比價工具。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Excellent and Good Uniques are guaranteed to be valuable and always worth picking up.",
+      "zh": "卓越與優良傳奇必定有價值，永遠值得撿起。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Potential Uniques can be good but probably aren't. These Base Types have one or a few (very) valuable Uniques, but at least one common less valuable Unique.",
+      "zh": "潛力傳奇可能有價值，但通常沒有。這類底材有一兩個（非常）有價值的傳奇版本，但至少也有一個常見且價值較低的版本。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You can safely disable and even hide these when you are running regular maps. Be sure to enable this when doing various bosses or special content.",
+      "zh": "刷普通地圖時可以放心關閉甚至隱藏這些傳奇。打 Boss 或特殊內容時記得啟用。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "If you frequently do certain bosses or special content, select these as your 'Favourite Endgame Content' in the General section or on the Presets tab. This prevents those restricted uniques from getting hidden. Restricted Uniques are Base Types where all the valuable Uniques are 'Restricted' drops, i.e. they can only drop from a given Boss, area, mechanic, be crafted,... If you find these during general Mapping, they are guaranteed not to be valuable.",
+      "zh": "如果你經常打某些 Boss 或特殊內容，請在“常規”或預設頁籤中將其選為“偏好終局內容”，以免這些限定傳奇被隱藏。限定傳奇指有價值版本只能通過特定 Boss、區域、機制或製作獲得的底材。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Requires Favourite Content.",
+      "zh": "需要先選擇偏好內容。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Exceptional Uniques are Uniques which have more than 20 Quality or an additional socket.",
+      "zh": "特級傳奇指品質超過 20 或帶有一個額外插槽的傳奇。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Vaal Mod Uniques are Vaal Uniques which have at least one Vaal Mod.",
+      "zh": "瓦爾斯詞綴傳奇指至少帶有一個瓦爾斯詞綴的瓦爾斯傳奇。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Vaal Uniques are Uniques specific to the Vaal and which can receive Vaal Mods from a device in Vaal Temples, but don't yet have one.",
+      "zh": "瓦爾斯傳奇是與瓦爾斯相關的傳奇，可在瓦爾斯神殿通過裝置獲得瓦爾斯詞綴，但目前還沒有。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Any Unique which is not particularly valuable, or has no special properties. You can choose to highlight them, simply show them, or hide them entirely.",
+      "zh": "指沒有特別價值或特殊屬性的傳奇。你可以選擇高亮、普通顯示或完全隱藏它們。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Uniques can be disenchanted for a valuable Chance Shard; 10 of which form an Orb of Chance. Small low-value (jewellery) uniques take up little inventory space and might thus be worth picking up just to disenchant.",
+      "zh": "傳奇可分解為有價值的機會碎片，10 個可合成一顆機會石。體積小的低價值（飾品類）傳奇佔用背包空間少，可能值得撿起來專門分解。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Enable this rule to Highlight them, disable the rule to simply show them unstyled; or hide them when the 'Hide All Remaining Uniques' rule below is enabled. Other Uniques are Base Types which have no valuable Uniques.",
+      "zh": "啟用此規則會高亮它們，關閉則普通顯示；啟用下方的“隱藏其餘所有傳奇”後會隱藏它們。其他傳奇指沒有任何有價值傳奇版本的底材。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Enable this to hide all Unique items not matched by any of the above rules (including Valuable Uniques). When disabled, those Unique items will still be shown, just not Highlighted.",
+      "zh": "啟用後可隱藏所有未被上述規則匹配的傳奇物品（包括有價值的傳奇）。關閉時它們仍會顯示，只是不高亮。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Using the Configuration button, you can configure whether to exclude (and thus still show or highlight) specific low-value boss-only uniques.",
+      "zh": "通過配置按鈕，你可以設置是否排除（從而繼續顯示或高亮）特定的低價值 Boss 專屬傳奇。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You can change which Base Types you're currently looking for or which have 'Potential' on the Chance Base tier List tab.",
+      "zh": "你可以在機會底材階梯列表頁籤中修改當前尋找的底材，或哪些底材具有“潛力”。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Chance bases are Normal items which are good candidates to use an Orb of Chance on, to try to turn them into a potentially very valuable unique version.",
+      "zh": "機會底材是適合使用機會石、有機會變成非常有價值傳奇版本的普通物品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Decide which other items to highlight, like Quest Items and League-specific items.",
+      "zh": "決定高亮哪些其他物品，例如任務物品與聯盟專屬物品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Here you can hide, show or highlight several other types of non-Currency items, like Quest items or League-specific items.",
+      "zh": "在這裡你可以隱藏、顯示或高亮其他非通貨物品，例如任務物品或聯盟專屬物品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Review and fine-tune the tiers of Currency, Divination Cards, Items, Uniques, and more on the Tier Lists tab. Create fine-grained Custom Rules. Change how items will be displayed on the Cosmetic tab, and Preview how your filter will look in-game.",
+      "zh": "在階梯列表頁籤中查看並微調通貨、命運卡、物品、傳奇等階級；創建細粒度的自定義規則；在外觀頁籤中更改物品顯示方式，並在預覽中查看過濾器在遊戲內的效果。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "The right-hand side of the Rules tab deals with Equipment.",
+      "zh": "規則頁籤右側處理裝備相關設置。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Later on, we'll look at generally valuable items, but in this section, you can select the weapons, armour and jewellery that your character uses, or you want to track in particular. This is especially useful if you're playing SSF! You can set a minimum Rarity, Gear Tier, Linked Sockets",
+      "zh": "稍後我們會介紹通用價值物品，但這一節可以選擇你角色使用、或想特別追蹤的武器、護甲與飾品。獨狼模式下尤其有用！你可以設置最低稀有度、裝備階級、連線數",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Unidentified Item Tier and Item Level, or Advanced Conditions.",
+      "zh": "未鑑定物品階級與物品等級，或高級條件。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Tip: Gear Tiers. Our tool classifies Gear Base Types into Gear Tiers, depending on how good they are. Basic and Advanced Base Types appear in the first and second half of the campaign, respectively. Expert gear starts dropping in Endgame. Elite and Master are the best of the Expert items, with Master also being generally valuable. Depending on the variant of the Base Type drop, you will typically be interested in a different minimum Gear Tier. For example, for Normal iLevel Crafting Bases, you might only be interested in Master Bases, for Favourite Gear you'll want to be more lenient than for Other Gear, etc. You can see and change which Base Type belongs to which Tier on the Gear Tier List tab, later.",
+      "zh": "提示：裝備階級。本工具根據裝備底材的優劣將其分為不同階級。基礎與進階底材分別出現在劇情模式的前半段與後半段。專家裝備從終局開始掉落。精英與大師是專家裝備中的頂級，其中大師通常也有普遍價值。根據底材掉落變體不同，你關注的最低裝備階級也不同：例如普通物品等級製作底材可能只看大師底材，而偏好裝備可以比其他裝備更寬鬆。稍後可在裝備階梯列表頁籤中查看並修改各底材所屬階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Because you have enabled the League Start settings, we've disabled these rules; but you might still want to specify exceptions for items like Quivers and Caster Weapons.",
+      "zh": "由於你啟用了開荒設置，我們已關閉這些規則；但你仍可能需要為箭袋和施法武器等物品指定例外。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "We've already preselected the weapon types based on your chosen class. Go ahead and change it or add additional weapon types as needed.",
+      "zh": "我們已根據你選擇的職業預選了武器類型。你可以按需修改或添加更多武器類型。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Rules which have a gold line to the left were automatically generated from your Class or Progress Preset, and might get changed along with presets.",
+      "zh": "左側帶金色橫線的規則由職業或進度預設自動生成，可能會隨預設一起變化。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Go ahead and set your character's weapon type(s) now!",
+      "zh": "現在就來設置你角色的武器類型吧！",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "For each of these rules, the filter can additionally highlight Variants, like Unidentified Tiered and Exceptional versions or other interesting Crafting Bases",
+      "zh": "對每條規則，過濾器還可以額外高亮變體，例如未鑑定分級版本、特級版本或其他有價值的製作底材",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "good Crafting Bases, 6-Linked versions, or items with a lot of Memory Strands — you can configure which ones you're interested to using the button. Have a look!",
+      "zh": "優質製作底材、6 連版本，或帶有大量記憶絲線的物品——你可以通過按鈕設置關注哪些。快來看看！",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You'll notice that these Variants have an icon next to them. We use these icons throughout the Rules tab. They tell you whether that type of item will be visible, always hidden, highlighted, or whether it depends on other rules (no icon). You can change the tier by clicking the icon, or on the Items Tier List tab.",
+      "zh": "你會注意到這些變體旁邊有圖標。規則頁籤中到處都使用這些圖標，它們表示該類型物品會顯示、始終隱藏、高亮，還是取決於其他規則（無圖標）。點擊圖標或在物品階梯列表頁籤中即可更改階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Tip: Favourite Equipment Tiers. Note that when you change the Equipment Tier of a certain Variant, you'll change it for all Favourite Equipment rules of that type. For example, if you change the 'Regular Rare' Equipment Type for one 'Favourite Weapon' rule to highlight it as Yellow Tier, 'Regular Rare' equipment from all 'Favourite Equipment' rules will be highlighted as Yellow Tier.",
+      "zh": "提示：偏好裝備階級。注意，當你更改某個變體的裝備階級時，會同時更改該類型所有偏好裝備規則的設置。例如，把一條“偏好武器”規則裡的“普通稀有”裝備類型改為黃色階級高亮，那麼所有“偏好裝備”規則中的“普通稀有”裝備都會以黃色階級高亮。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Select the weapon types, armour pieces, jewellery, jewels, flasks and charms that your character uses or you want to track in particular. For each of them, the filter can highlight Unidentified Tiered and Exceptional versions or other interesting Crafting Bases — you can configure which ones you're interested in. You can change the Equipment Tier for each type of highlight, here, or on the Equipment Tier List tab.",
+      "zh": "選擇你角色使用或想特別追蹤的武器、護甲、飾品、珠寶、藥劑與護符。過濾器可以對每一種高亮未鑑定分級版本、特級版本或其他有價值的製作底材——你可以設置關注哪些。每種高亮的裝備階級可以在這裡或裝備階梯列表頁籤中修改。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Aside from this equipment that you're looking for in particular, in the 'Other Equipment' section below you can configure general rules for valuable equipment, to trade or use for other characters.",
+      "zh": "除了這些特別尋找的裝備外，你還可以在下方“其他裝備”部分設置通用規則，用於交易或給其他角色使用的有價值裝備。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Select the weapons you are looking for for your character(s), optionally set minimal conditions, and configure which Variants (like Crafting Bases or Tiered Unidentified versions) you're interested in and how they should be highlighted using the button.",
+      "zh": "選擇你為角色尋找的武器，可設置最低條件，並通過按鈕配置關注哪些變體（如製作底材或未鑑定分級版本）以及如何高亮。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "We divide Gear Base Types into Gear Tiers. In various places on the Rules tab, we use Gear Tiers to specify the minimum value of Gear Base Types. Basic and Advanced Base Types appear in the first and second half of the campaign, respectively. Expert gear starts dropping in Endgame. Elite and Master are the best of the Expert items, with Master also being generally valuable. Depending on the variant of the Base Type drop, you will typically be interested in a different minimum Gear Tier. For example, for Normal iLevel Crafting Bases, you might only be interested in Master Bases, for Favourite Gear you'll want to be more lenient than for Other Gear, etc.",
+      "zh": "我們把裝備底材劃分為裝備階級。規則頁籤多處會用裝備階級指定底材的最低價值。基礎與進階底材分別出現在劇情前後半段，專家裝備從終局開始掉落，精英與大師是專家裝備中的頂級，大師通常也有普遍價值。根據底材掉落變體不同，你關注的最低階級也不同：例如普通物品等級製作底材可能只看大師底材，而偏好裝備可以比其他裝備更寬鬆。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You can see and change which Base Type belongs to which Tier on the Gear Tier List tab.",
+      "zh": "你可以在裝備階梯列表頁籤中查看並修改各底材所屬階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Note that all Sceptres, Staves, Wands and Quivers have different implicits, and thus their division into Gear Tiers is more arbitrary and opinionated. Be sure to review these in the Gear Tier List tab, or select 'All' to show all types.",
+      "zh": "注意，所有權杖、長杖、法杖與箭袋都有不同的固有詞綴，因此它們的裝備階級劃分較為主觀。建議在裝備階梯列表頁籤中檢查，或選擇“全部”顯示所有類型。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You will find Shields in the Armour section below, so you can specify the desired defence type.",
+      "zh": "盾牌位於下方的護甲部分，你可以在那裡指定想要的防禦類型。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Select the armour you are looking for for your character(s), optionally set minimal conditions, and configure which Variants (like Crafting Bases or Tiered Unidentified versions) you're interested in and how they should be highlighted using the button.",
+      "zh": "選擇你為角色尋找的護甲，可設置最低條件，並通過按鈕配置關注哪些變體（如製作底材或未鑑定分級版本）以及如何高亮。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Select the jewels you are looking for for your character(s), optionally set minimal conditions, and configure which Variants you're interested in and how they should be highlighted using the button.",
+      "zh": "選擇你為角色尋找的珠寶，可設置最低條件，並通過按鈕配置關注哪些變體以及如何高亮。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Select the flasks you are looking for for your character(s), optionally set minimal conditions, and configure which Variants you're interested in and how they should be highlighted using the button.",
+      "zh": "選擇你為角色尋找的藥劑，可設置最低條件，並通過按鈕配置關注哪些變體以及如何高亮。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "In this section, you can configure which other potentially valuable or useful equipment to show or highlight; to trade or use for other characters: Influenced Gear, Special Gear",
+      "zh": "在本節中，你可以設置顯示或高亮哪些其他可能有價值或有用的裝備，用於交易或給其他角色：受影響裝備、特殊裝備",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Unidentified Tiered Gear, Identified Items and Crafting Bases.",
+      "zh": "未鑑定分級裝備、已鑑定物品與製作底材。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Configure which other potentially valuable or useful equipment to show or highlight; to trade or use for other characters. Unidentified Tiered Gear, Exceptional Gear, Identified Items and Crafting Bases.",
+      "zh": "設置顯示或高亮哪些其他可能有價值或有用的裝備，用於交易或給其他角色。包括未鑑定分級裝備、特級裝備、已鑑定物品與製作底材。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Late in the campaign and while mapping, Rare and Magic equipment with an 'Unidentified Item Tier' can drop, with tiers ranging from (Tier 2) to (Tier 5). The higher the tier, the more likely that the item will have better affixes. From Act 6 onwards, Rare and Magic items can drop with an item tier, from (Tier 2) to (Tier 5). Higher tiers improve the mods, the base type, and the chance of more sockets and links.",
+      "zh": "劇情後期與刷圖時，稀有和魔法裝備可能帶有“未鑑定物品階級”掉落，範圍為（階級 2）到（階級 5）。階級越高，詞綴越可能更好。從第 3 幕開始，稀有與魔法物品會帶有物品階級，從（階級 2）到（階級 5）。更高階級會提升詞綴、底材以及更多插槽與連線的幾率。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Note that in general, Magic equipment is considered more valuable than Rare equipment since they will roll higher-tier mods, and you can craft on it further. Rare equipment will almost never contain only good modifiers.",
+      "zh": "注意，一般來說魔法裝備比稀有裝備更有價值，因為它們會roll出更高階詞綴，而且可以繼續製作。稀有裝備幾乎不會只帶好詞綴。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "These rules apply to all types of equipment. You can specify more specific rules for equipment you are particularly looking for in 'Favourite Weapons' and 'Favourite Armour' rules, under the 'Favourite Equipment' section.",
+      "zh": "這些規則適用於所有裝備類型。你可以在“偏好裝備”部分的“偏好武器”與“偏好護甲”規則中，為你特別尋找的裝備指定更具體的規則。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Item filters can parse the mods on identified items to determine whether their combination of mods is good, without you having to look through them. Strongboxes can sometimes drop items which are already identified; or you may just want to drop identified items on the ground and let the filter decide if they're good. This can be particularly useful for jewels.",
+      "zh": "物品過濾器可以解析已鑑定物品上的詞綴，判斷其組合是否優秀，無需你逐條查看。寶箱有時會掉落已鑑定物品；你也可以把已鑑定物品丟在地上，讓過濾器判斷好壞。這對珠寶尤其有用。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Since different Categories of items (Physical Attack Weapons, Elemental Attack Weapons, Caster Weapons, etc.) each have their own distinct set of mods which would result in a good item, they need to be filtered separately.",
+      "zh": "由於不同類別的物品（物理攻擊武器、元素攻擊武器、施法武器等）各自有不同的優質詞綴組合，它們需要分開過濾。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Per Item Category, all mods which can appear on these items and are possibly relevant to them, are divided up into Mod Tiers ( Perfect, Great, Good, Neutral and Bad), which you can review and fine-tune to your liking here; for instance if you want to be more or less strict, or if you're looking for a particular mod for your build.",
+      "zh": "對每個物品類別，所有可能出現且相關的詞綴會被劃分為詞綴階級（完美、優良、良好、中性、較差），你可以在這裡查看並按喜好微調，例如調整嚴格程度，或為你的 BD 尋找特定詞綴。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "For an item to be considered Excellent or Good, it must have a certain minimum number of Perfect, Great and Good mods, and a maximum number of Bad mods. These requirements are called Identified Item Configurations. You can review and fine-tune these configurations below, under the Identified Item Configuration section. There are many different Configurations: for Excellent and Good items, for Equipment and Jewels (which can only have 4 mods instead of 6), for Rare and Magic items. You can disable configurations, or even create your own Custom Configurations. For each Category, all the respective (Equipment or Jewel) Configurations are taken into account.",
+      "zh": "物品要被判定為卓越或優良，必須擁有一定數量的完美、優良、良好詞綴，並且較差詞綴不超過上限。這些要求稱為“已鑑定物品配置”。你可以在下方“已鑑定物品配置”部分查看與微調。配置種類很多：卓越/優良物品、裝備/珠寶（珠寶只有 4 條詞綴而非 6 條）、稀有/魔法物品。你可以禁用配置，甚至創建自己的自定義配置。每個類別都會考慮對應的（裝備或珠寶）配置。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Finally, you can create entirely Custom Equipment and Jewel Categories tailored just to your build.",
+      "zh": "最後，你還可以創建完全自定義的裝備與珠寶類別，專門適配你的 BD。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "On craftofexile.com you can find much more information on item mods, and how to craft them onto your items.",
+      "zh": "在 craftofexile.com 上你可以找到更多關於物品詞綴以及如何製作的信息。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Always show all identified items dropped on the ground. Fine for most players. Reduces Filter Output size, which might slightly increase performance.",
+      "zh": "始終顯示掉落在地上的所有已鑑定物品。適合大多數玩家，可減小過濾器輸出體積，略微提升性能。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Disable this if you regularly identify items and then throw them on the ground to only keep potentially good ones. Greatly increases Filter Output size, which might slightly reduce performance.",
+      "zh": "如果你經常鑑定物品後丟在地上，只想保留可能有用的，請關閉此選項。這會顯著增大過濾器輸出體積，可能略微降低性能。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Since Jewels can only have 4 mods, the rules are different:",
+      "zh": "由於珠寶只有 4 條詞綴，規則有所不同：",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Excellent Jewels must have at least 2 Great mods, in total 3 Great or Good mods; and no Bad mods.",
+      "zh": "卓越珠寶必須至少有 2 條優良詞綴，總共 3 條優良或良好詞綴，且沒有較差詞綴。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Good Jewels must have at least 1 Great mod, in total 2 Great or Good mods; and no Bad mods.",
+      "zh": "優良珠寶必須至少有 1 條優良詞綴，總共 2 條優良或良好詞綴，且沒有較差詞綴。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "On the Mod Tier List tab, you can create your own Item Categories with the sets of mods you're looking for.",
+      "zh": "在詞綴階梯列表頁籤中，你可以用自己尋找的詞綴組合創建物品類別。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Hide any identified Equipment (Gear and Jewellery, no Waystones or other special items not covered by the Identified Items rules) which don't meet any of the selected Identified Item Categories & Configurations.",
+      "zh": "隱藏所有不符合所選已鑑定物品類別與配置的已鑑定裝備（裝備與飾品，不包括異界石或其他不受已鑑定物品規則覆蓋的特殊物品）。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "This is especially useful if you identify items in your inventory and throw them on the ground to only keep potentially good ones.",
+      "zh": "如果你在背包裡鑑定物品後丟到地上，只想保留可能有用的，此選項尤其有用。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "If this rule is disabled, all remaining identified items will be shown.",
+      "zh": "關閉此規則後，其餘所有已鑑定物品都會顯示。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "When specifying a Mod Tier requirement for a Configuration, that always means 'This Mod Tier or better'. Specifying a minimum number of Great+ mods means 'at least this many Great or Perfect' mods, and specifying a minimum number of Good+ mods means 'at least this many Good, Great or Perfect' mods.",
+      "zh": "為配置指定詞綴階級要求時，含義始終是“該階級或更好”。指定優良以上詞綴的最少數量，表示至少這麼多條優良或完美詞綴；指定良好以上詞綴的最少數量，表示至少這麼多條良好、優良或完美詞綴。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "All conditions must apply. Let's take the 'Excellent Rare Equipment' Configuration as an example: minimum 1 Great+ Prefix, minimum 1 Great+ Suffix, minimum 4 Good+ mods, and maximum 0 Bad mods. This means: in total at least 4 Good, Great or Perfect mods, of which one must be a Great or Perfect Prefix, and one must be a Great or Perfect Suffix. Additionally, no Bad mods are allowed.",
+      "zh": "所有條件必須同時滿足。以“卓越稀有裝備”配置為例：至少 1 條優良以上前綴、至少 1 條優良以上後綴、至少 4 條良好以上詞綴，最多 0 條較差詞綴。也就是總共至少 4 條良好、優良或完美詞綴，其中一條必須是優良或完美前綴，一條必須是優良或完美后綴，且不允許有較差詞綴。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "For any 'Favourite Gear' rules you specified, the filter will automatically highlight Exceptional variants. Here you can additionally highlight Exceptional items of all types.",
+      "zh": "對你指定的任意“偏好裝備”規則，過濾器會自動高亮特級變體。在這裡你還可以額外高亮所有類型的特級物品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Excellent Items are Elite items with at least 28 Quality.",
+      "zh": "卓越物品指品質至少 28 的精英物品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Good Items are Elite items with at least 24 Quality. In high tier maps, Exceptional gear can start to drop. This is Normal gear with either more than 20 Quality, or an extra socket, and thus ideal to craft on.",
+      "zh": "優良物品指品質至少 24 的精英物品。在高階地圖中，特級裝備開始掉落。這是品質超過 20 或帶額外插槽的普通裝備，非常適合製作。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Excellent Items are Elite items with an extra socket.",
+      "zh": "卓越物品指帶額外插槽的精英物品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Good Items are Advanced items with an extra socket. Boots, Gloves and Foci with 2 sockets are always considered at least good, regardless of the base type tier. In high tier maps, Exceptional gear can start to drop. This is Normal gear with either more than 20 Quality, or an extra socket, and thus ideal to craft on.",
+      "zh": "優良物品指帶額外插槽的進階物品。帶 2 個插槽的鞋子、手套與法器始終至少視為優良，不受底材階級影響。在高階地圖中，特級裝備開始掉落。這是品質超過 20 或帶額外插槽的普通裝備，非常適合製作。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Items at Item Level 82 can contain the highest level mods. Hence, aside from Exceptional gear, Normal iLevel 82 and 81 items are a good candidate to craft on.",
+      "zh": "物品等級 82 的物品可以出現最高等級詞綴。因此除特級裝備外，物品等級 82 和 81 的普通物品也是不錯的製作底材。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Highlights Excellent and Good Normal Jewellery Base Types, optionally of the specified minimum item level.",
+      "zh": "高亮卓越與優良的普通飾品底材，可指定最低物品等級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Excellent: Gold Amulet, Absent Amulet, Gold Ring",
+      "zh": "卓越：黃金項鍊、虛空項鍊、黃金戒指",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Good: Solar Amulet, Utility Belt, Prismatic Ring",
+      "zh": "優良：日耀項鍊、功能腰帶、稜彩戒指",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You can specify which Jewellery Base Types are Excellent and Good in the Jewellery Tier List tab.",
+      "zh": "你可以在飾品階梯列表頁籤中指定哪些飾品底材為卓越與優良。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Bases that cannot drop as Normal are covered by the Special Jewellery rules in the Special Equipment group below. Special Jewellery are jewellery Base Types which can only drop from specific bosses, areas or mechanics, not from general mapping.",
+      "zh": "不能以普通稀有度掉落的底材由下方“特殊裝備”分組中的特殊飾品規則覆蓋。特殊飾品指只能從特定 Boss、區域或機制掉落，而無法通過普通刷圖獲得的飾品底材。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Sacrificial Regalia, dropped from Atziri's Vault after defeating her in the Temple, and Grasping Mail, dropped from Grasping Orchid upon giving it 60 (Refined) Breach Rings.",
+      "zh": "獻祭法袍：在神殿擊敗阿茲裡後於阿茲裡寶庫掉落；攫取之甲：給攫取蘭花 60 個（精製）裂隙戒指後掉落。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Double-Anointed Amulets can drop in Delirium Loathsome Mire.",
+      "zh": "雙塗油項鍊可在癲狂·惡臭沼澤中掉落。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Highlights Excellent and Good Special Jewellery, optionally of the specified minimum item level.",
+      "zh": "高亮卓越與優良的特殊飾品，可指定最低物品等級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Excellent: Absent Amulet, Penumbra Amulet, Tenebrous Amulet, Penumbra Ring, Tenebrous Ring, Breach Ring, Refined Breach Ring",
+      "zh": "卓越：虛空項鍊、半影項鍊、暗影項鍊、半影戒指、暗影戒指、裂隙戒指、精製裂隙戒指",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Good: Dusk Amulet, Gloam Amulet, Biostatic Ring, Vitalic Ring, Mnemonic Ring, Kinetic Ring, Oneiric Ring, Grasping Ring, Dusk Ring, Gloam Ring",
+      "zh": "優良：暮色項鍊、幽影項鍊、生機戒指、活力戒指、記憶戒指、動力戒指、夢境戒指、攫取戒指、暮色戒指、幽影戒指",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Note: Normal rarity Excellent and Good Jewellery Base Types are handled by the Crafting Bases rules, Tiered Unidentified Rare and Magic Special Jewellery are handled by the Unidentified Jewellery rules. Special Jewellery are jewellery Base Types which can only drop from specific bosses, areas or mechanics, not from general mapping.",
+      "zh": "注意：普通稀有度的卓越與優良飾品底材由製作底材規則處理；分級未鑑定稀有與魔法特殊飾品由未鑑定飾品規則處理。特殊飾品指只能從特定 Boss、區域或機制掉落，無法通過普通刷圖獲得的飾品底材。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Shows all, or optionally the selection of remaining Special Jewellery, optionally of the specified minimum item level.",
+      "zh": "顯示所有或所選的其餘特殊飾品，可指定最低物品等級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You can specify which Jewellery Base Types belongs to which tier on the Jewellery Tier List tab.",
+      "zh": "你可以在飾品階梯列表頁籤中指定哪些飾品底材屬於哪個階級。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Note that Normal rarity Excellent and Good Crafting Bases rules, Rare and Magic Tiered Unidentified Jewellery rules, and the Excellent and Good Special Jewellery rules above take precedence when enabled. This rule targets all remaining Special Jewellery, including Excellent and Good Special Jewellery when those rules are disabled. Special Jewellery are jewellery Base Types which can only drop from specific bosses, areas or mechanics, not from general mapping.",
+      "zh": "注意，啟用時普通稀有度的卓越與優良製作底材規則、稀有與魔法分級未鑑定飾品規則、以及上方的卓越與優良特殊飾品規則優先。此規則針對其餘所有特殊飾品，包括上述規則關閉時的卓越與優良特殊飾品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Here you can specify what to do with any Equipment which is not selected by any of the above filters. You can hide all remaining Gear, Flasks and Tinctures",
+      "zh": "在這裡你可以設置如何處理未被上述任何規則選中的裝備。你可以隱藏其餘所有裝備、藥劑與酊劑",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "and decide at what Rarity to hide any remaining Jewellery.",
+      "zh": "並決定以什麼稀有度隱藏其餘飾品。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Specify what to do with any equipment which is not selected by any of the above filters: hide it all, or by Rarity, Gear Tier, or Item Level.",
+      "zh": "設置如何處理未被上述規則選中的裝備：全部隱藏，或按稀有度、裝備階級、物品等級隱藏。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Identified Gear is governed by the Identified Items rule group further up.",
+      "zh": "已鑑定裝備由上方的已鑑定物品規則組管理。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Managed by Leveling Gear settings.",
+      "zh": "由練級裝備設置管理。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Identified Jewellery and Jewels are governed by the Identified Items rule group further up.",
+      "zh": "已鑑定飾品與珠寶由上方的已鑑定物品規則組管理。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Managed by Leveling Flasks settings.",
+      "zh": "由練級藥劑設置管理。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Tip: Item Simulator. Wondering why an item is shown or hidden in the game? Hover over it, press Ctrl+C, then Ctrl+V anywhere in the tool to see if and how it would be displayed, and by which rule(s).",
+      "zh": "提示：物品模擬器。想知道遊戲中某個物品為何顯示或隱藏？將鼠標懸停其上，按 Ctrl+C，然後在工具任意位置按 Ctrl+V，即可查看它是否會顯示、如何顯示以及被哪條規則命中。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "1. Update it in the game, in one of these ways:",
+      "zh": "1. 通過以下任一方式在遊戲中更新過濾器：",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "- Sync it again. This is the only option for Console and GeForce Now players.",
+      "zh": "再次同步。這是主機與 GeForce Now 玩家唯一的方式。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "- Click Save to file to overwrite the file in your game folder. On Firefox, Download it again and replace the existing file. Make sure the name is still correct, as your browser may append (1).",
+      "zh": "點擊“保存到文件”覆蓋遊戲文件夾中的文件。在 Firefox 上請重新下載並替換原文件，注意文件名仍然正確，因為瀏覽器可能會追加 (1)。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Click the name of your active filter in the top-right corner to open the Filter Selector. Click a filter to switch to it.",
+      "zh": "點擊右上角當前過濾器的名稱打開過濾器選擇器，點擊某個過濾器即可切換到它。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "- Click a filter's name to rename it, or its icon to choose another one.",
+      "zh": "點擊過濾器名稱可重命名，點擊其圖標可選擇另一個過濾器。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "- removes a filter. Filters on your pathofexile.com account can only be removed on your account's filters page.",
+      "zh": "刪除過濾器。pathofexile.com 賬戶中的過濾器只能在賬戶的過濾器頁面刪除。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Using a new browser, or cleared your browsing data? Log in, and restore your filters from Online Filters or Account Filters, in the same dialog.",
+      "zh": "換了新瀏覽器或清除了瀏覽數據？登錄並在同一對話框中從在線過濾器或賬戶過濾器恢復你的過濾器。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You can import any filter that was generated with this website: your own, but also other players'!",
+      "zh": "你可以導入任何由本網站生成的過濾器：包括你自己的，也包括其他玩家的！",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "1. If it's another player's filter, be sure to double-check the settings on the Rules tab!",
+      "zh": "1. 如果是其他玩家的過濾器，請務必仔細檢查規則頁籤中的設置！",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Cosmetics can also be imported from filters made with poe1filter.com.",
+      "zh": "也可以從 poe1filter.com 生成的過濾器中導入外觀設置。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Change something once, and update all your filters",
+      "zh": "一次修改，更新所有過濾器",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "1. In the Filter Selector, click to promote a filter to master, or Create New Skin.",
+      "zh": "1. 在過濾器選擇器中，點擊將某個過濾器設為主過濾器，或創建新皮膚。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Follow: open someone's share link and choose Follow Filter. You get a read-only copy, which is updated when its author changes it. Your own filters can inherit its sections. You'll find it under Followed Filters in the Filter Selector.",
+      "zh": "關注：打開他人的分享鏈接並選擇“關注過濾器”。你會得到一份只讀副本，作者修改時會自動更新。你自己的過濾器可以繼承它的部分內容。可在過濾器選擇器的“關注的過濾器”中找到它。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Discover: browse the Skin Gallery and Filter Gallery in the Filter Selector. Use to try a skin on your own filter first. You can list your own filters there too, in their sharing options.",
+      "zh": "發現：在過濾器選擇器中瀏覽皮膚畫廊與過濾器畫廊。可以先把皮膚應用到自己的過濾器上試用。你也可以在分享選項中把自己的過濾器發佈到那裡。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Check an item: hover over an item in the game and press Ctrl+C, then press Ctrl+V anywhere on this page to see if and how it's displayed, and by which rules.",
+      "zh": "檢查物品：在遊戲中將鼠標懸停物品上按 Ctrl+C，再在本頁任意位置按 Ctrl+V，查看它是否顯示、如何顯示以及被哪些規則命中。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Find a rule: Ctrl-Click a rule's title to go to that rule in the Filter Output. Ctrl-Click the rule there to go back to its settings.",
+      "zh": "查找規則：Ctrl+點擊規則標題可跳轉到過濾器輸出中的對應規則；在輸出中 Ctrl+點擊規則可返回其設置。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Panels: use the menu to show the Filter Output, a Preview or your Style Library, and dock them where you like. You can also group the Rules in tabs there.",
+      "zh": "面板：使用菜單顯示過濾器輸出、預覽或樣式庫，並可停靠在任意位置。你也可以在面板中把規則按頁籤分組。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "Save or Sync: press Ctrl+S.",
+      "zh": "保存或同步：按 Ctrl+S。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "You can add your own rules as text on the Custom Rules tab. For a thorough guide on the options and syntax of item filters, check out the official page and/or this wiki page.",
+      "zh": "你可以在自定義規則頁籤中以文本形式添加自己的規則。關於物品過濾器的選項與語法，請參閱官方頁面或維基頁面。",
+      "source": "ui.descriptions"
+    },
+    {
+      "en": "S-Tier",
+      "zh": "S 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "A-Tier",
+      "zh": "A 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "second",
+      "zh": "秒",
+      "source": "terms.exact"
+    },
+    {
+      "en": "minute",
+      "zh": "分鐘",
+      "source": "terms.exact"
+    },
+    {
+      "en": "hour",
+      "zh": "小時",
+      "source": "terms.exact"
+    },
+    {
+      "en": "day",
+      "zh": "天",
+      "source": "terms.exact"
+    },
+    {
+      "en": "week",
+      "zh": "周",
+      "source": "terms.exact"
+    },
+    {
+      "en": "month",
+      "zh": "個月",
+      "source": "terms.exact"
+    },
+    {
+      "en": "year",
+      "zh": "年",
+      "source": "terms.exact"
+    },
+    {
+      "en": "B-Tier",
+      "zh": "B 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "C-Tier",
+      "zh": "C 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "D-Tier",
+      "zh": "D 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "F-Tier",
+      "zh": "F 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "S Tier",
+      "zh": "S 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "A Tier",
+      "zh": "A 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "B Tier",
+      "zh": "B 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "C Tier",
+      "zh": "C 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "D Tier",
+      "zh": "D 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "F Tier",
+      "zh": "F 階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Tier 2",
+      "zh": "階級 2",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Tier 3",
+      "zh": "階級 3",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Tier 4",
+      "zh": "階級 4",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Tier 5",
+      "zh": "階級 5",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Basic",
+      "zh": "基礎",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Advanced",
+      "zh": "進階",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Expert",
+      "zh": "專家",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Elite",
+      "zh": "精英",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Master",
+      "zh": "大師",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Perfect",
+      "zh": "完美",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Great",
+      "zh": "優良",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Good",
+      "zh": "良好",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Neutral",
+      "zh": "中性",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Bad",
+      "zh": "較差",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Runes",
+      "zh": "符文",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Lesser",
+      "zh": "低級",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Medium",
+      "zh": "中級",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Grand",
+      "zh": "大型",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Greater",
+      "zh": "高級",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Giant",
+      "zh": "巨型",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Colossal",
+      "zh": "巨型",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Gargantuan",
+      "zh": "龐然",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Transcendent",
+      "zh": "超凡",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Ultimate",
+      "zh": "終極",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Small",
+      "zh": "小型",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Large",
+      "zh": "大型",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Huge",
+      "zh": "巨大",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Sanctified",
+      "zh": "聖化",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Sacred",
+      "zh": "聖潔",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Thawing",
+      "zh": "解凍",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Life Flask",
+      "zh": "生命藥劑",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Mana Flask",
+      "zh": "魔力藥劑",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Hybrid Flask",
+      "zh": "混合藥劑",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Sockets",
+      "zh": "插槽",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Links",
+      "zh": "連線",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Item Level",
+      "zh": "物品等級",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Drop Level",
+      "zh": "掉落等級",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Area Level",
+      "zh": "區域等級",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Rare",
+      "zh": "稀有",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Magic",
+      "zh": "魔法",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Mirrored",
+      "zh": "鏡像",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Identified",
+      "zh": "已鑑定",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Unidentified",
+      "zh": "未鑑定",
+      "source": "terms.exact"
+    },
+    {
+      "en": "SSF",
+      "zh": "獨狼",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Forbidden Rites",
+      "zh": "禁忌儀式",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Path of Exile 1",
+      "zh": "《流放之路 1》",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Vendor",
+      "zh": "商人",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Gold stacks",
+      "zh": "金幣堆疊",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Mod",
+      "zh": "詞綴",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Mods",
+      "zh": "詞綴",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Prefix",
+      "zh": "前綴",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Suffix",
+      "zh": "後綴",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Implicit",
+      "zh": "固有詞綴",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Explicit",
+      "zh": "詞綴",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Minimap Icon",
+      "zh": "小地圖圖標",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Crafting Base",
+      "zh": "製作底材",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Crafting Bases",
+      "zh": "製作底材",
+      "source": "terms.exact"
+    },
+    {
+      "en": "Base Types",
+      "zh": "底材類型",
+      "source": "terms.exact"
+    }
+  ],
+  "gaps": [],
+  "stats": {
+    "officialLabels": 3224,
+    "officialDescriptions": 17,
+    "officialExact": 10452,
+    "officialTemplates": 28210
+  }
+}

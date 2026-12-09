@@ -1,0 +1,68 @@
+{
+  "_comment": "站點可見文本語料，用於覆蓋率驗收。站點改版時更新這裡；不要求收錄全部文案，但應覆蓋每個主要路由和典型動態句式。",
+  "routes": {
+    "home": [
+      "Welcome to PoE 2 Filter",
+      "Select where you are at in the game",
+      "Campaign",
+      "Interludes",
+      "Progressing Maps",
+      "Early Endgame",
+      "Late Endgame",
+      "Very Late Endgame",
+      "Tiering Modes",
+      "Game Mode & Economy",
+      "Change",
+      "More info",
+      "Standard",
+      "Softcore",
+      "Hardcore",
+      "Trade",
+      "Solo-Self-Found (SSF)",
+      "Customize Styles",
+      "Label Colors",
+      "Label Sizes",
+      "Endgame Content",
+      "Show All Restricted Uniques",
+      "Show Low-Value Uniques",
+      "Show Chance Bases"
+    ],
+    "presets": [
+      "Loot Filter Presets - PoE 2 Filter",
+      "Leveling Gear",
+      "Show and highlight items specifically useful throughout the campaign and early maps, and items to salvage for Currency.",
+      "Select your class",
+      "Leveling Weapons & Armour",
+      "Include shields",
+      "Specify per slot",
+      "Starting Tier",
+      "B-Tier",
+      "Default Size"
+    ],
+    "rules": [
+      "Loot Filter Rules - PoE 2 Filter",
+      "14 active rules",
+      "Map Rules",
+      "Excellent",
+      "Good",
+      "Corrupted",
+      "Level 80",
+      "Item Level 80",
+      "Area Level 20",
+      "From Area Level 21: hide < 5 & highlight > 100"
+    ],
+    "custom-rules": [
+      "Favourite: Heavy Belt, Utility Belt, Irradiated Tablet",
+      "Lvl 15: Lesser, Medium",
+      "Show Low-Value Uniques",
+      "< Previous",
+      "Dismiss All(1/12)"
+    ],
+    "settings": [
+      "Settings",
+      "Copy to Clipboard",
+      "Reset",
+      "Save to file"
+    ]
+  }
+}
