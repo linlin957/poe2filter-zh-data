@@ -1,0 +1,79 @@
+# 全自动翻译同步：上游官方版本变化 → 重建词条 → 校验 → 提交到本仓库 data/
+#
+# 前置条件（只需一次，见 docs/AUTO-SYNC-SETUP.md）：
+#   1. 本仓库需同时包含 tools/、data/、.github/workflows/auto-sync.yml
+#   2. Settings → Actions → General → Workflow permissions = Read and write
+#   3. 扩展 data/update-config.json 的 baseUrl 指向本仓库 raw 地址
+#
+# 触发方式：
+#   - schedule：每 6 小时探测一次上游（cron 为 UTC）
+#   - workflow_dispatch：手动强制（可勾选 force 跳过变化判断）
+#   - repository_dispatch：类型 upstream-release，供外部 webhook 立即触发
+
+name: Auto-sync official translations
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force full rebuild even if upstream appears unchanged'
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [upstream-release]
+
+permissions:
+  contents: write
+
+# 同一分支同时只允许一个同步任务，避免并发写版本清单
+concurrency:
+  group: auto-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install build dependencies
+        working-directory: tools/update
+        run: npm install --no-audit --no-fund
+
+      - name: Detect upstream + rebuild + validate
+        id: sync
+        run: |
+          EXTRA=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            EXTRA="--force"
+          fi
+          node tools/update/auto-sync.mjs $EXTRA
+
+      - name: Commit and push updated dictionaries
+        if: steps.sync.outputs.publish == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/version.json data/generated/official.json data/generated/stats.json \
+                  tools/update/.upstream-state.json tools/update/reports/upstream.json \
+                  tools/update/reports/auto-sync.json || true
+          if git diff --cached --quiet; then
+            echo "No staged changes; nothing to commit."
+          else
+            git commit -m "chore: auto-sync official translations (build ${{ steps.sync.outputs.build }}, patch ${{ steps.sync.outputs.patch }})"
+            git push
+          fi
+
+      - name: Summarize
+        if: always()
+        run: |
+          echo "changed=${{ steps.sync.outputs.changed }} publish=${{ steps.sync.outputs.publish }} build=${{ steps.sync.outputs.build }} patch=${{ steps.sync.outputs.patch }} reason=${{ steps.sync.outputs.reason }}" >> "$GITHUB_STEP_SUMMARY"
