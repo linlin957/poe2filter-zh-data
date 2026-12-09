@@ -1,0 +1,32 @@
+{
+  "_comment": "刻意保留英文的整節點文本：品牌名、外部工具名、快捷鍵、版本號等。只在整節點精確匹配時生效，不會阻斷長句裡的短語替換。",
+  "items": [
+    "poe2filter.com",
+    "poe1filter.com",
+    "pathofexile.com",
+    "Discord",
+    "Patreon",
+    "Buymeacoffee",
+    "Become a patron",
+    "Buy me a coffee",
+    "Official Forum",
+    "Awakened Trade",
+    "Exiled Exchange 2",
+    "craftofexile.com",
+    "GeForce Now",
+    "Path of Building",
+    "GGG",
+    "Ctrl+C",
+    "Ctrl+V",
+    "Ctrl+S",
+    "Ctrl+Click",
+    "Alt",
+    "SSF",
+    "HTML",
+    "CSS",
+    "JSON",
+    "PoE 2 Filter",
+    "PoE 2 Filter: 2 years",
+    "v1.2.195.361"
+  ]
+}

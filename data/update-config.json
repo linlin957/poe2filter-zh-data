@@ -1,0 +1,7 @@
+{
+  "_comment": "自动更新配置。baseUrl 需指向托管 data/version.json 与 data/generated/ 的静态目录（末尾保留 /）。改为自己的仓库地址即可；留空或不可达时扩展静默使用内置词条。",
+  "enabled": true,
+  "baseUrl": "https://raw.githubusercontent.com/linlin957/poe2filter-zh-data/main/",
+  "checkIntervalMinutes": 1440,
+  "alarmName": "p2f-update-check"
+}

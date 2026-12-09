@@ -1,0 +1,191 @@
+{
+  "_comment": "動態文案模板。re 為 JavaScript 正則，zh 為中文模板（$1/$2 為捕獲組）；terms=true 時捕獲組會再走一次詞條翻譯。按數組順序匹配，越具體的規則越靠前。",
+  "rules": [
+    {
+      "id": "active-rules",
+      "re": "^(\\d+)\\s+active rules?$",
+      "zh": "$1 條啟用規則"
+    },
+    {
+      "id": "rules-count",
+      "re": "^(\\d+)\\s+rules?$",
+      "zh": "$1 條規則"
+    },
+    {
+      "id": "level-value",
+      "re": "^Level\\s+(\\d+\\+?)$",
+      "zh": "等級 $1"
+    },
+    {
+      "id": "item-level-value",
+      "re": "^Item Level\\s+(\\d+)$",
+      "zh": "物品等級 $1"
+    },
+    {
+      "id": "area-level-value",
+      "re": "^Area Level\\s+(\\d+)$",
+      "zh": "區域等級 $1"
+    },
+    {
+      "id": "area-level-compare",
+      "re": "^Area Level\\s*(≤|≥|=)\\s*(\\d+)$",
+      "zh": "區域等級 $1 $2"
+    },
+    {
+      "id": "level-range",
+      "re": "^Level\\s+(\\d+)\\s*-\\s*(\\d+)$",
+      "zh": "等級 $1 - $2"
+    },
+    {
+      "id": "from-area-level",
+      "re": "^From Area Level\\s+(\\d+):\\s*(.+)$",
+      "zh": "從區域等級 $1 起：$2",
+      "terms": true
+    },
+    {
+      "id": "until-area-level",
+      "re": "^Until Area Level\\s+(\\d+)$",
+      "zh": "直到區域等級 $1"
+    },
+    {
+      "id": "lvl-colon",
+      "re": "^Lvl\\s+(\\d+):\\s*(.+)$",
+      "zh": "等級 $1：$2",
+      "terms": true
+    },
+    {
+      "id": "ilevel-short",
+      "re": "^iLevel\\s+(\\d+)(.*)$",
+      "zh": "物品等級 $1$2",
+      "terms": true
+    },
+    {
+      "id": "ilvl-label",
+      "re": "^iLvl\\s*(.*)$",
+      "zh": "物品等級$1",
+      "terms": true
+    },
+    {
+      "id": "sockets",
+      "re": "^(\\d+)\\s+Sockets?$",
+      "zh": "$1 個插槽"
+    },
+    {
+      "id": "dismiss-all",
+      "re": "^Dismiss All\\s*\\((\\d+/\\d+)\\)$",
+      "zh": "全部關閉（$1）"
+    },
+    {
+      "id": "tour-page",
+      "re": "^\\((\\d+/\\d+)\\)$",
+      "zh": "（$1）"
+    },
+    {
+      "id": "plus-tiers-at",
+      "re": "^\\+\\s*(\\d+)\\s+tiers?\\s+at$",
+      "zh": "+ $1 階時"
+    },
+    {
+      "id": "plus-new-type",
+      "re": "^Add new (.+)$",
+      "zh": "添加新的$1",
+      "terms": true
+    },
+    {
+      "id": "if-disabled-leveling",
+      "re": "^If disabled, (Rare|Magic|Normal) leveling gear will not be shown, unless by other rules\\.$",
+      "zh": "若關閉，則不會顯示$1練級裝備（除非其他規則顯示）。",
+      "terms": true
+    },
+    {
+      "id": "time-ago",
+      "re": "^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?\\s+ago$",
+      "zh": "$1 $2 前",
+      "terms": true
+    },
+    {
+      "id": "favourite-list",
+      "re": "^Favourite:\\s*(.+)$",
+      "zh": "偏好：$1",
+      "terms": true
+    },
+    {
+      "id": "excellent-list",
+      "re": "^Excellent:\\s*(.+)$",
+      "zh": "卓越：$1",
+      "terms": true
+    },
+    {
+      "id": "good-list",
+      "re": "^Good:\\s*(.+)$",
+      "zh": "優良：$1",
+      "terms": true
+    },
+    {
+      "id": "hide-remaining-by-rarity",
+      "re": "^Hide Remaining (.+) by Rarity$",
+      "zh": "按稀有度隱藏其餘$1",
+      "terms": true
+    },
+    {
+      "id": "hide-remaining",
+      "re": "^Hide remaining (.+)$",
+      "zh": "隱藏其餘$1",
+      "terms": true
+    },
+    {
+      "id": "always-show",
+      "re": "^Always show (.+)$",
+      "zh": "始終顯示$1",
+      "terms": true
+    },
+    {
+      "id": "show-all",
+      "re": "^Show All (.+)$",
+      "zh": "顯示所有$1",
+      "terms": true
+    },
+    {
+      "id": "shortcut-legend",
+      "re": "^([A-Z](?:/[A-Z])*)\\s+(.+)$",
+      "zh": "$1 $2",
+      "terms": true
+    },
+    {
+      "id": "bullet-line",
+      "re": "^-\\s+(.+)$",
+      "zh": "- $1",
+      "terms": true
+    },
+    {
+      "id": "compare-ge",
+      "re": "^≥\\s*(.+)$",
+      "zh": "≥ $1",
+      "terms": true
+    },
+    {
+      "id": "compare-le",
+      "re": "^≤\\s*(.+)$",
+      "zh": "≤ $1",
+      "terms": true
+    },
+    {
+      "id": "compare-eq",
+      "re": "^=\\s*(.+)$",
+      "zh": "= $1",
+      "terms": true
+    },
+    {
+      "id": "percent-value",
+      "re": "^(\\d+)%\\s+(.+)$",
+      "zh": "$1% $2",
+      "terms": true
+    },
+    {
+      "id": "plus-levels",
+      "re": "^\\+(\\d+)\\s+to\\s+(.+)$",
+      "zh": "+$1 $2",
+      "terms": true
+    }
+  ]
+}
