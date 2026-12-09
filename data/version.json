@@ -1,0 +1,15 @@
+{
+  "build": 1796792595917,
+  "patch": "baseline",
+  "generatedAt": "2026-12-09T05:03:15.909Z",
+  "files": {
+    "data/generated/official.json": {
+      "sha256": "01d8f7b98519e5130142038dc27e48bf07fcc83357657f81338b69412289b778",
+      "size": 83808
+    },
+    "data/generated/stats.json": {
+      "sha256": "9dd7c7713373427da600b9386bf559f62cb10dcbe61ea97dd72c0a28e7ea8004",
+      "size": 213
+    }
+  }
+}
