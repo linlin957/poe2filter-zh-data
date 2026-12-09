@@ -19,7 +19,7 @@ import { listDatTables } from './list-tables.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const schemaPath = path.join(here, 'schema.json');
 const configPath = path.join(here, 'config.json');
-const FALLBACK_PATCH = '4.5.1.1.2';
+const FALLBACK_PATCH = '0.5.5.10';
 const ALL = process.argv.includes('--all');
 const REFRESH = process.argv.includes('--refresh-schema') || ALL;
 
@@ -45,23 +45,28 @@ async function loadSchema() {
   return json;
 }
 
-const PATCH_URL = 'https://raw.githubusercontent.com/poe-tool-dev/latest-patch-version/main/latest.txt';
+const VERSION_API = 'https://poe-versions.obsoleet.org';
 
-/** 自动探测上游最新版本（pathofexile-dat 官方文档指定的来源）。失败时按旧顺序降级。 */
+/**
+ * 自动探测 PoE2 当前 CDN 版本。
+ * 注意：该服务同时返回 poe(PoE1, 3.x) 与 poe2(0.x/4.x)，只能取 poe2；
+ * 用 PoE1 版本会走错 CDN，导出另一个游戏的数据并让构建失败。
+ */
 async function resolvePatch() {
   if (process.env.PATCH) return process.env.PATCH;
   if (process.env.POE2_PATCH) return process.env.POE2_PATCH;
   try {
-    const res = await fetch(PATCH_URL, { signal: AbortSignal.timeout(12000), cache: 'no-store' });
+    const res = await fetch(VERSION_API, { signal: AbortSignal.timeout(12000), cache: 'no-store' });
     if (res.ok) {
-      const text = (await res.text()).trim();
-      if (/^\d+(?:\.\d+){2,5}$/.test(text)) {
-        console.log(`自动探测上游 patch：${text}（${PATCH_URL}）`);
-        return text;
+      const json = await res.json();
+      const patch = String(json.poe2 || '').trim();
+      if (/^\d+(?:\.\d+){2,5}$/.test(patch) && Number(patch.split('.')[0]) !== 3) {
+        console.log(`自动探测 PoE2 patch：${patch}（${VERSION_API}）`);
+        return patch;
       }
     }
   } catch (err) {
-    console.warn(`上游 patch 探测失败，改用本地配置：${err && err.message || err}`);
+    console.warn(`PoE2 patch 探测失败，改用本地配置：${err && err.message || err}`);
   }
   if (existsSync(configPath)) {
     try {

@@ -21,6 +21,9 @@ const fail = (msg) => errors.push(msg);
 const warn = (msg) => warnings.push(msg);
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
 
+// 数据仓库只保存生成物与构建脚本，不含扩展源码与人工词条；这些检查在无源码时降级为警告。
+const dataRepoMode = !fs.existsSync(path.join(root, 'content/translator.js'));
+
 const CORE = [
   'data/ui.json', 'data/terms.json', 'data/patterns.json',
   'data/keep-english.json', 'data/user-overrides.json', 'data/update-config.json',
@@ -47,28 +50,32 @@ function duplicateKeys(text) {
 
 for (const rel of CORE) {
   const p = path.join(root, rel);
-  if (!fs.existsSync(p)) { fail(`缺少 ${rel}`); continue; }
+  if (!fs.existsSync(p)) { (dataRepoMode ? warn : fail)(`缺少 ${rel}`); continue; }
   const text = fs.readFileSync(p, 'utf8');
   try { JSON.parse(text); } catch (e) { fail(`${rel} JSON 解析失败：${e.message}`); continue; }
   const dups = duplicateKeys(text);
   if (dups.length) fail(`${rel} 重复键：${dups.slice(0, 5).join(', ')}`);
 }
 
-// 动态正则必须可编译
+// 动态正则必须可编译（数据仓库无人工词条时跳过）
 try {
+  if (!fs.existsSync(path.join(root, 'data/patterns.json'))) throw new Error('patterns.json 不存在');
   const patterns = read('data/patterns.json');
   for (const r of patterns.rules || []) {
     try { new RegExp(r.re, r.flags || 'i'); }
     catch (e) { fail(`正则 ${r.id} 无效：${e.message}`); }
   }
-} catch (e) { fail(`patterns.json 读取失败：${e.message}`); }
+} catch (e) { (dataRepoMode ? warn : fail)(`patterns.json 读取失败：${e.message}`); }
 
-// 代码区保护与 denylist（防误伤的硬门槛）
-const engine = fs.readFileSync(path.join(root, 'content/translator.js'), 'utf8');
-if (!/'CODE'/.test(engine) || !/'PRE'/.test(engine)) fail('翻译引擎未跳过 CODE/PRE，过滤器代码可能被改写');
-for (const word of ['meta', 'gain', 'test', 'level']) {
-  if (!UI_GENERIC_DENY.has(word)) fail(`denylist 缺少泛用词：${word}`);
-}
+// 代码区保护与 denylist（防误伤的硬门槛）；数据仓库无扩展源码时跳过。
+const enginePath = path.join(root, 'content/translator.js');
+if (fs.existsSync(enginePath)) {
+  const engine = fs.readFileSync(enginePath, 'utf8');
+  if (!/'CODE'/.test(engine) || !/'PRE'/.test(engine)) fail('翻译引擎未跳过 CODE/PRE，过滤器代码可能被改写');
+  for (const word of ['meta', 'gain', 'test', 'level']) {
+    if (!UI_GENERIC_DENY.has(word)) fail(`denylist 缺少泛用词：${word}`);
+  }
+} else warn('数据仓库模式：跳过翻译引擎检查（content/translator.js 不在本仓库）');
 
 // 官方生成数据：存在才校验
 let official = null, stats = null;
@@ -121,7 +128,8 @@ const reportPath = path.join(root, 'tools/update/reports/latest.json');
 if (fs.existsSync(reportPath)) {
   const report = read('tools/update/reports/latest.json');
   const pct = report.coverage?.pct || 0;
-  if (pct < 0.95) fail(`语料覆盖率 ${(pct * 100).toFixed(1)}% 低于 95% 门槛`);
+  if (dataRepoMode) warn(`数据仓库模式：跳过语料覆盖率门槛（报告 ${(pct * 100).toFixed(1)}%）`);
+  else if (pct < 0.95) fail(`语料覆盖率 ${(pct * 100).toFixed(1)}% 低于 95% 门槛`);
   else console.log(`语料覆盖率：${(pct * 100).toFixed(1)}%（通过）`);
   if (report.conflicts?.length) warn(`${report.conflicts.length} 条人工/官方冲突待裁决`);
 } else warn('缺少覆盖率报告，先运行 node tools/update/audit.mjs');

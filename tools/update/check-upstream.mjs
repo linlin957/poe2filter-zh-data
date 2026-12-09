@@ -1,9 +1,11 @@
 /**
  * check-upstream.mjs — 探测官方数据源是否出现新版本（零第三方依赖，Node 18+）
  *
- * 信号源（均为官方/社区维护的稳定端点）：
- *   1. patch：https://raw.githubusercontent.com/poe-tool-dev/latest-patch-version/main/latest.txt
- *      —— pathofexile-dat 官方文档指定的“最新版本”来源。
+ * 信号源：
+ *   1. patch：https://poe-versions.obsoleet.org → JSON 的 poe2 字段
+ *      —— 由 poe-get-version 每分钟向 GGG 补丁服务器查询当前 CDN 版本。
+ *         必须取 poe2：同响应的 poe 字段是 PoE1（3.x，走 patch.poecdn.com），
+ *          PoE2 是 0.x / 4.x，走 patch-poe2.poecdn.com。用错会导出另一个游戏的数据。
  *   2. schema：https://api.github.com/repos/poe-tool-dev/dat-schema/releases/latest
  *      取 assets 中 schema.min.json 的 digest（sha256:...）作为字段结构指纹。
  *   3. 同 patch 下的热修：产物哈希由后续构建步骤比较，本脚本只负责“是否值得重建”。
@@ -29,7 +31,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const STATE = path.join(here, '.upstream-state.json');
 const REPORT_DIR = path.join(here, 'reports');
 const REPORT = path.join(REPORT_DIR, 'upstream.json');
-const PATCH_URL = 'https://raw.githubusercontent.com/poe-tool-dev/latest-patch-version/main/latest.txt';
+const VERSION_API = 'https://poe-versions.obsoleet.org';
 const SCHEMA_URL = 'https://api.github.com/repos/poe-tool-dev/dat-schema/releases/latest';
 const PATCH_RE = /^(\d+)(?:\.(\d+)){2,5}$/;
 const FORCE = process.argv.includes('--force');
@@ -79,6 +81,23 @@ async function getText(url, { attempts = 3, baseDelay = 700 } = {}) {
   throw last;
 }
 
+/** 只认 PoE2 版本：响应同时含 poe(PoE1) 与 poe2，绝不能拿 3.x 去 PoE2 构建。 */
+async function resolvePoE2Patch() {
+  const text = await getText(VERSION_API);
+  let patch = '';
+  try {
+    const json = JSON.parse(text);
+    patch = String(json.poe2 || '').trim();
+  } catch {
+    patch = text.trim().split(/\r?\n/)[0].trim();
+  }
+  if (!PATCH_RE.test(patch)) throw new Error(`PoE2 patch 格式异常：${patch}`);
+  if (Number(patch.split('.')[0]) === 3) {
+    throw new Error(`探测到 PoE1 版本 ${patch}，拒绝用于 PoE2 构建`);
+  }
+  return patch;
+}
+
 function comparePatch(a, b) {
   const pa = String(a || '').split('.').map(Number);
   const pb = String(b || '').split('.').map(Number);
@@ -109,9 +128,7 @@ function writeOutputs(out) {
 async function main() {
   const checkedAt = new Date().toISOString();
 
-  const patchText = (await getText(PATCH_URL)).trim();
-  if (!PATCH_RE.test(patchText)) throw new Error(`patch 格式异常：${patchText}`);
-  const patch = patchText;
+  const patch = await resolvePoE2Patch();
 
   const schemaJson = JSON.parse(await getText(SCHEMA_URL));
   const asset = (schemaJson.assets || []).find((a) => a.name === 'schema.min.json');
@@ -146,7 +163,7 @@ async function main() {
     forced: FORCE,
     reasons,
     previous: prev ? { patch: prev.patch, schemaDigest: prev.schemaDigest, checkedAt: prev.checkedAt } : null,
-    sources: { patch: PATCH_URL, schema: SCHEMA_URL },
+    sources: { patch: VERSION_API, schema: SCHEMA_URL },
   };
 
   if (!DRY) {
