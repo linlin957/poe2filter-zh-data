@@ -56,7 +56,19 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
             EXTRA="--force"
           fi
-          node tools/update/auto-sync.mjs $EXTRA
+          set +e
+          node tools/update/auto-sync.mjs $EXTRA 2>&1 | tee /tmp/p2f-sync.log
+          CODE=${PIPESTATUS[0]}
+          set -e
+          if [ "$CODE" -ne 0 ]; then
+            {
+              echo "### auto-sync 失败（退出码 $CODE）"
+              echo '```text'
+              tail -n 120 /tmp/p2f-sync.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit "$CODE"
+          fi
 
       - name: Commit and push updated dictionaries
         if: steps.sync.outputs.publish == 'true'
