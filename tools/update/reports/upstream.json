@@ -1,5 +1,15 @@
 {
-  "error": "fetch failed",
-  "changed": false,
-  "checkedAt": "2026-12-09T10:22:16.994Z"
+  "patch": "0.5.5.10",
+  "schemaDigest": "sha256:e0fb7662ce2bbdf1b600d042a0788abf5239a42a527acc4b2babd08b8a727b59",
+  "checkedAt": "2026-12-10T04:04:46.447Z",
+  "changed": true,
+  "forced": true,
+  "reasons": [
+    "首次探测：无本地上游状态"
+  ],
+  "previous": null,
+  "sources": {
+    "patch": "https://poe-versions.obsoleet.org",
+    "schema": "https://api.github.com/repos/poe-tool-dev/dat-schema/releases/latest"
+  }
 }

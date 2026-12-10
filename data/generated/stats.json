@@ -1,11 +1,11 @@
 {
   "_meta": {
-    "patch": "reference-0.5.5.10",
-    "generatedAt": "2026-12-09T07:16:45.626Z",
-    "source": "PoE2 stat_descriptions .csd via poe-ninja-pob-zh, zh-TW preserved as-is"
+    "patch": "0.5.5.10",
+    "generatedAt": "2026-12-10T04:05:13.749Z",
+    "source": "PoE2 stat_descriptions .csd, zh-TW preserved as-is"
   },
-  "count": 28210,
-  "buckets": 28069,
+  "count": 28207,
+  "buckets": 28066,
   "templates": {
     "Attack damage of this skill is {}% of Default Attack Damage": [
       {
@@ -1901,6 +1901,12 @@
       {
         "en": "Repeats deal {0}% less Damage",
         "zh": "重複造成{0}%更少傷害"
+      }
+    ],
+    "Repeats deal {}% more Damage": [
+      {
+        "en": "Repeats deal {0}% more Damage",
+        "zh": "重複造成{0}%更多傷害"
       }
     ],
     "Overwhelm {}% Physical Damage Reduction": [
@@ -23701,9 +23707,9 @@
         "zh": "被輔助的技能增加{0}%暴擊率"
       }
     ],
-    "Supported Skills  have {}% more Freeze buildup against Chilled Enemies": [
+    "Supported Skills have {}% more Freeze buildup against Chilled Enemies": [
       {
-        "en": "Supported Skills  have {0}% more Freeze buildup against Chilled Enemies",
+        "en": "Supported Skills have {0}% more Freeze buildup against Chilled Enemies",
         "zh": "被輔助的技能對受冰緩的敵人會造成{0}%更多冰凍累積"
       }
     ],
@@ -54183,9 +54189,9 @@
         "zh": "最後衝擊造成{0}%更多擊中傷害"
       }
     ],
-    "Final Impact deals {}% less  Damage with Hits": [
+    "Final Impact deals {}% less Damage with Hits": [
       {
-        "en": "Final Impact deals {0}% less  Damage with Hits",
+        "en": "Final Impact deals {0}% less Damage with Hits",
         "zh": "最後衝擊造成{0}%更少擊中傷害"
       }
     ],
@@ -54207,9 +54213,9 @@
         "zh": "首次衝擊造成{0}%更多擊中傷害"
       }
     ],
-    "First Impact deals {}% less  Damage with Hits": [
+    "First Impact deals {}% less Damage with Hits": [
       {
-        "en": "First Impact deals {0}% less  Damage with Hits",
+        "en": "First Impact deals {0}% less Damage with Hits",
         "zh": "首次衝擊造成{0}%更少擊中傷害"
       }
     ],
@@ -83373,6 +83379,12 @@
         "zh": "當你使用生命藥劑時使用"
       }
     ],
+    "{}% increased effect": [
+      {
+        "en": "{0}% increased effect",
+        "zh": "增加{0}%效果"
+      }
+    ],
     "{}% reduced effect": [
       {
         "en": "{0}% reduced effect",
@@ -105829,9 +105841,9 @@
         "zh": "沉重之擊增加{0}%攻擊速度"
       }
     ],
-    "{}% reduced Heavy Strike  Speed": [
+    "{}% reduced Heavy Strike Speed": [
       {
-        "en": "{0}% reduced Heavy Strike  Speed",
+        "en": "{0}% reduced Heavy Strike Speed",
         "zh": "減少{0}%沉重之擊攻擊速度"
       }
     ],
@@ -109183,9 +109195,9 @@
         "zh": "若你近期擊殺了受嘲諷的敵人，減少{0}%護甲值和閃避值"
       }
     ],
-    "{}% increased Damage with Hits  for each Level higher the Enemy is than you": [
+    "{}% increased Damage with Hits for each Level higher the Enemy is than you": [
       {
-        "en": "{0}% increased Damage with Hits  for each Level higher the Enemy is than you",
+        "en": "{0}% increased Damage with Hits for each Level higher the Enemy is than you",
         "zh": "敵人每高過你一等，增加{0}%擊中傷害"
       }
     ],
@@ -109991,22 +110003,10 @@
         "zh": "被你感電的敵人增加{0}%施法速度"
       }
     ],
-    "Enemies you Shock have {}% reduced Cast Speed": [
-      {
-        "en": "Enemies you Shock have {0}% reduced Cast Speed",
-        "zh": "被你感電的敵人减少{0}%施法速度"
-      }
-    ],
     "Enemies you Shock have {}% increased Movement Speed": [
       {
         "en": "Enemies you Shock have {0}% increased Movement Speed",
         "zh": "被你感電的敵人增加{0}%移動速度"
-      }
-    ],
-    "Enemies you Shock have {}% reduced Movement Speed": [
-      {
-        "en": "Enemies you Shock have {0}% reduced Movement Speed",
-        "zh": "被你感電的敵人减少{0}%移動速度"
       }
     ],
     "Normal Monsters in this Area Regenerate {}% of maximum Life per second": [
@@ -118555,9 +118555,9 @@
         "zh": "你的禁閉塔增加{0}%範圍"
       }
     ],
-    "Your Smothering Towers have  {}% reduced Range": [
+    "Your Smothering Towers have {}% reduced Range": [
       {
-        "en": "Your Smothering Towers have  {0}% reduced Range",
+        "en": "Your Smothering Towers have {0}% reduced Range",
         "zh": "你的禁閉塔減少{0}%範圍"
       }
     ],
@@ -153419,9 +153419,9 @@
         "zh": "每擁有一個憤恨充能，惡魔召喚物每秒失去{0}%生命"
       }
     ],
-    "Demonic Minions have +{}  to maximum Fury Charges": [
+    "Demonic Minions have +{} to maximum Fury Charges": [
       {
-        "en": "Demonic Minions have +{0}  to maximum Fury Charges",
+        "en": "Demonic Minions have +{0} to maximum Fury Charges",
         "zh": "惡魔召喚物的最大憤恨充能+{0}"
       }
     ],
@@ -154455,12 +154455,6 @@
       {
         "en": "{0}% increased Movement speed while on Burning, Chilled or Shocked ground",
         "zh": "在燃燒、冰緩、感電地面上時增加{0}%移動速度"
-      }
-    ],
-    "{}% reduced Movement speed while on Burning, Chilled or Shocked ground": [
-      {
-        "en": "{0}% reduced Movement speed while on Burning, Chilled or Shocked ground",
-        "zh": "在燃燒、冰緩、感電地面上時减少{0}%移動速度"
       }
     ],
     "{}% increased Movement Speed while on Burning Ground": [
@@ -162493,9 +162487,9 @@
         "zh": "被包圍時增加{0}%異常狀態及暈眩門檻"
       }
     ],
-    "{}% reduced Ailment and Stun Threshold  while Surrounded": [
+    "{}% reduced Ailment and Stun Threshold while Surrounded": [
       {
-        "en": "{0}% reduced Ailment and Stun Threshold  while Surrounded",
+        "en": "{0}% reduced Ailment and Stun Threshold while Surrounded",
         "zh": "被包圍時減少{0}%異常狀態及暈眩門檻"
       }
     ],
@@ -168972,18 +168966,6 @@
         "en": "Currently has {0} of {1} Charges",
         "zh": "目前剩餘 {0} 分之 {1} 充能"
       }
-    ],
-    "Breaches in Map have {}% increased Monster density": [
-      {
-        "en": "Breaches in Map have {0}% increased Monster density",
-        "zh": "裂痕增加{0}%怪物密度"
-      }
-    ],
-    "Breaches in Map have {}% reduced Monster density": [
-      {
-        "en": "Breaches in Map have {0}% reduced Monster density",
-        "zh": "裂痕減少{0}%怪物密度"
-      }
     ]
   },
   "textTemplates": [
@@ -169018,34 +169000,6 @@
     {
       "en": "Notable Passive Skills in Radius also grant {0}",
       "zh": "範圍內核心天賦也會賦予 {0}",
-      "text": [
-        0
-      ]
-    },
-    {
-      "en": "Passives in Radius of {0} can be Allocated without being connected to your tree",
-      "zh": "範圍{0}內的天賦可以在沒有連結你的天賦樹下被配置",
-      "text": [
-        0
-      ]
-    },
-    {
-      "en": "Allocates {0}",
-      "zh": "配置{0}",
-      "text": [
-        0
-      ]
-    },
-    {
-      "en": "Allocates {0} if you have the matching modifier on Forbidden Flesh",
-      "zh": "若禁忌血肉上有符合的詞綴，配置{0}",
-      "text": [
-        0
-      ]
-    },
-    {
-      "en": "Allocates {0} if you have the matching modifier on Forbidden Flame",
-      "zh": "若禁忌烈焰上有符合的詞綴，配置{0}",
       "text": [
         0
       ]
