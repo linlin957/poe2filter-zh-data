@@ -14,6 +14,9 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hasSimplified } from './zh-hant.mjs';
+import { pairRows } from './pairing.mjs';
+import { CS_TABLE } from './sources.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, '../..');
@@ -33,7 +36,8 @@ const normPlaceholders = (s) => {
 };
 const clean = (s) => normPlaceholders(stripRefs(s)).replace(/\s+/g, ' ').trim();
 const bucketize = (s) => s.replace(/\{\d+\}/g, '{}').replace(new RegExp(NUM, 'g'), '{}');
-const isBroken = (s) => /#?ERROR!?/i.test(s);
+// 混入简体的官方行直接丢弃，避免繁体输出被污染（数量极少，不影响覆盖率）。
+const isBroken = (s) => /#?ERROR!?/i.test(s) || hasSimplified(s);
 const phSet = (s) => new Set(s.match(/\{\d+\}/g) || []);
 const phEqual = (a, b) => {
   const A = phSet(a), B = phSet(b);
@@ -176,32 +180,38 @@ async function main() {
   }
 
   // ClientStrings 里的药剂/护符模板与珠宝嵌套词缀（.csd 没有）
-  const csEnPath = path.join(here, 'tables', 'English', 'ClientStrings.json');
-  const csTwPath = path.join(here, 'tables', 'Traditional Chinese', 'ClientStrings.json');
+  const csEnPath = path.join(here, 'tables', 'English', CS_TABLE + '.json');
+  const csTwPath = path.join(here, 'tables', 'Traditional Chinese', CS_TABLE + '.json');
   if (existsSync(csEnPath) && existsSync(csTwPath)) {
     const csEn = JSON.parse(readFileSync(csEnPath, 'utf8'));
     const csTw = JSON.parse(readFileSync(csTwPath, 'utf8'));
-    const CS_TPL = [
-      /^Recovers \{0\} (?:Life|Mana|Energy Shield) (?:over|every) \{1\} Seconds?$/,
-      /^Consumes \{0\} of \{1\} Charges? on use$/,
-      /^Currently has \{0\}(?: of \{1\})? Charges?$/,
-      /^Lasts \{0\} Seconds?$/,
-      /^Grants \{0\} Charges? on use$/,
-    ];
-    for (let i = 0; i < csEn.length && i < csTw.length; i++) {
-      const enRaw = normPlaceholders(String(csEn[i].Text || '').trim());
-      const en = clean(csEn[i].Text);
-      const zh = clean(csTw[i].Text);
-      if (!en || !zh || isBroken(zh)) continue;
-      if (!phEqual(en, zh)) continue;
-      if (CS_TPL.some((re) => re.test(enRaw))) {
-        const key = bucketize(en);
-        if (!acc.has(key)) acc.set(key, []);
-        if (!acc.get(key).some((e) => e.en === en)) acc.get(key).push({ en, zh });
+    const { pairs, mode } = pairRows(csEn, csTw);
+    if (!pairs) {
+      console.warn(`ClientStrings 模板（${mode}）：整表跳过`);
+    } else {
+      const CS_TPL = [
+        /^Recovers \{0\} (?:Life|Mana|Energy Shield) (?:over|every) \{1\} Seconds?$/,
+        /^Consumes \{0\} of \{1\} Charges? on use$/,
+        /^Currently has \{0\}(?: of \{1\})? Charges?$/,
+        /^Lasts \{0\} Seconds?$/,
+        /^Grants \{0\} Charges? on use$/,
+      ];
+      for (const [csEnRow, csTwRow] of pairs) {
+        const enRaw = normPlaceholders(String(csEnRow.Text || '').trim());
+        const en = clean(csEnRow.Text);
+        const zh = clean(csTwRow.Text);
+        if (!en || !zh || isBroken(zh)) continue;
+        if (!phEqual(en, zh)) continue;
+        if (CS_TPL.some((re) => re.test(enRaw))) {
+          const key = bucketize(en);
+          if (!acc.has(key)) acc.set(key, []);
+          if (!acc.get(key).some((e) => e.en === en)) acc.get(key).push({ en, zh });
+        }
+        if (['ModStatJewelAddToNotable', 'ModStatJewelAddToSmall'].includes(String(csEnRow.Id || ''))) {
+          if (!textAcc.some((t) => t.en === en)) textAcc.push({ en, zh, text: [0] });
+        }
       }
-      if (['ModStatJewelAddToNotable', 'ModStatJewelAddToSmall'].includes(String(csEn[i].Id || ''))) {
-        if (!textAcc.some((t) => t.en === en)) textAcc.push({ en, zh, text: [0] });
-      }
+      console.log(`ClientStrings 模板（${mode}）`);
     }
   }
 

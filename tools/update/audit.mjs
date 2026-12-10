@@ -12,6 +12,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { curatedColumns } from './sources.mjs';
+import { pairRows } from './pairing.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, '../..');
@@ -103,7 +104,9 @@ const missing = manualPairs
   .map(({ en, zh, source }) => ({ en, zh, source }));
 
 // 字段缺口：官方导出的表里有繁中但 sources.mjs 未路由的字段。
+// 表级缺口：整张表含大量繁中但完全未列入 sources.mjs —— 新增表时看这里。
 const gaps = [];
+const tableGaps = [];
 const enDir = path.join(here, 'tables', 'English');
 const twDir = path.join(here, 'tables', 'Traditional Chinese');
 if (fs.existsSync(enDir) && fs.existsSync(twDir)) {
@@ -119,21 +122,36 @@ if (fs.existsSync(enDir) && fs.existsSync(twDir)) {
       twRows = JSON.parse(fs.readFileSync(path.join(twDir, file), 'utf8'));
     } catch { continue; }
     if (!Array.isArray(enRows) || !Array.isArray(twRows)) continue;
+    // 稽核报告也必须防错位：否则 gaps 的样本会配到无关译文，误导人工裁决。
+    const { pairs } = pairRows(enRows, twRows);
+    if (!pairs) continue;
+    const tableIsCurated = curated.has(`${table}.*`);
+    let tableLocalized = 0;
     for (const col of Object.keys(enRows[0] || {})) {
-      if (curated.has(`${table}.*`) || curated.has(`${table}.${col}`)) continue;
+      if (tableIsCurated || curated.has(`${table}.${col}`)) continue;
       let localized = 0;
       const samples = [];
-      for (let i = 0; i < Math.min(enRows.length, twRows.length); i++) {
-        const ev = stripRefs(enRows[i]?.[col] || '').trim();
-        const zv = stripRefs(twRows[i]?.[col] || '').trim();
+      for (const [enRow, twRow] of pairs) {
+        const ev = stripRefs(enRow?.[col] || '').trim();
+        const zv = stripRefs(twRow?.[col] || '').trim();
         if (!ev || ev === zv || !/[A-Za-z]/.test(ev) || !isCJK(zv)) continue;
         localized++;
         if (samples.length < 2) samples.push(`${ev} → ${zv}`);
       }
-      if (localized >= 3) gaps.push({ field: `${table}.${col}`, localized, samples });
+      if (localized >= 3) {
+        gaps.push({ field: `${table}.${col}`, localized, samples });
+        tableLocalized += localized;
+      }
+    }
+    // 整张表都没进 sources.mjs，却有明显官方繁中 → 提示人工判断是否纳入。
+    const anyColumnCurated = Object.keys(enRows[0] || {})
+      .some((col) => curated.has(`${table}.${col}`));
+    if (!tableIsCurated && !anyColumnCurated && tableLocalized >= 10) {
+      tableGaps.push({ table, localized: tableLocalized || enRows.length });
     }
   }
   gaps.sort((a, b) => b.localized - a.localized);
+  tableGaps.sort((a, b) => b.localized - a.localized);
 }
 
 const report = {
@@ -143,6 +161,7 @@ const report = {
   conflicts,
   missing,
   gaps,
+  tableGaps,
   stats: {
     officialLabels: Object.keys(officialLabels).length,
     officialDescriptions: Object.keys(officialDesc).length,
@@ -160,6 +179,6 @@ for (const [route, v] of Object.entries(coverage.routes)) {
   console.log(`  ${route}: ${v.translated}/${v.total} (${(v.pct * 100).toFixed(0)}%)`);
 }
 for (const m of coverage.misses) console.log(`  ✗ [${m.route}] ${m.text}`);
-console.log(`冲突 ${conflicts.length} 条 / 站点自有词条 ${missing.length} 条 / 未接入字段 ${gaps.length} 个`);
+console.log(`冲突 ${conflicts.length} 条 / 站点自有词条 ${missing.length} 条 / 未接入字段 ${gaps.length} 个 / 未接入整表 ${tableGaps.length} 张`);
 for (const c of conflicts.slice(0, 20)) console.log(`  ! ${c.en}: ${c.manual} ↔ ${c.official}`);
 console.log(`报告：${path.relative(ROOT, path.join(outDir, 'latest.json'))}`);

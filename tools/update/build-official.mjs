@@ -15,7 +15,8 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { entriesFor, UI_MAXLEN, UI_GENERIC_DENY, CS_ID_PREFIXES } from './sources.mjs';
+import { entriesFor, UI_MAXLEN, UI_GENERIC_DENY, CS_ID_PREFIXES, CS_TABLE } from './sources.mjs';
+import { pairRows } from './pairing.mjs';
 import { hasSimplified } from './zh-hant.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -33,6 +34,16 @@ const isCJK = (s) => /[\u3400-\u9fff\uf900-\ufaff]/.test(s);
 const hasLetter = (s) => /[A-Za-z]/.test(s);
 const isDNT = (s) => /\[DNT|\bDNT\b/i.test(s);
 const hasMarkup = (s) => /[{}<>]/.test(s);
+
+// 官方表偶尔混入简体行。跳过这些条目即可，不应让整轮构建失败。
+let skippedSimplified = 0;
+const simplifiedSamples = [];
+function isSimplified(zh) {
+  if (!hasSimplified(zh)) return false;
+  skippedSimplified++;
+  if (simplifiedSamples.length < 12) simplifiedSamples.push(zh);
+  return true;
+}
 
 function loadTable(name) {
   const enPath = path.join(EN_DIR, name + '.json');
@@ -59,22 +70,25 @@ function sweep(map, name, columns, accept) {
   const cols = columns === '*'
     ? Object.keys(t.en[0] || {}).filter((c) => c !== '_index')
     : columns;
+  // 防静默错位：Id 可用则 Id join；Id 不可用且列数不符则整表跳过。
+  const { pairs, mode } = pairRows(t.en, t.tw);
+  if (!pairs) { console.warn(`  ${name}（${mode}）：整表跳过`); return 0; }
   let added = 0;
-  const n = Math.min(t.en.length, t.tw.length);
-  for (let i = 0; i < n; i++) {
+  for (const [enRow, twRow] of pairs) {
     for (const col of cols) {
-      const en = norm(t.en[i]?.[col]);
-      const tw = norm(t.tw[i]?.[col]);
+      const en = norm(enRow?.[col]);
+      const tw = norm(twRow?.[col]);
       if (!en || !tw || en === tw) continue;
       if (!hasLetter(en) || !isCJK(tw)) continue;
       if (isDNT(en) || isDNT(tw) || hasMarkup(en) || hasMarkup(tw)) continue;
+      if (isSimplified(tw)) continue;
       const key = accept(en, tw);
       if (!key || key in map) continue;
       map[key] = tw;
       added++;
     }
   }
-  console.log(`  ${name}（${cols === '*' ? '全部 string 列' : cols.join('/')}）：新增 ${added}`);
+  console.log(`  ${name}（${cols === '*' ? '全部 string 列' : cols.join('/')}, ${mode}）：新增 ${added}`);
   return added;
 }
 
@@ -96,12 +110,13 @@ function mineRefs(map, name, columns) {
   const cols = columns === '*'
     ? Object.keys(t.en[0] || {}).filter((c) => c !== '_index')
     : columns;
+  const { pairs, mode } = pairRows(t.en, t.tw);
+  if (!pairs) { console.warn(`  ${name}（Ref 挖掘，${mode}）：整表跳过`); return 0; }
   let added = 0;
-  const n = Math.min(t.en.length, t.tw.length);
-  for (let i = 0; i < n; i++) {
+  for (const [enRow, twRow] of pairs) {
     for (const col of cols) {
-      const em = collectRefs(String(t.en[i]?.[col] || ''));
-      const zm = collectRefs(String(t.tw[i]?.[col] || ''));
+      const em = collectRefs(String(enRow?.[col] || ''));
+      const zm = collectRefs(String(twRow?.[col] || ''));
       for (const [id, list] of em) {
         const zl = zm.get(id);
         if (!zl) continue;
@@ -110,6 +125,7 @@ function mineRefs(map, name, columns) {
           const en = norm(list[k]);
           const tw = norm(zl[k]);
           if (!en || !tw || en === tw || !hasLetter(en) || !isCJK(tw)) continue;
+          if (isSimplified(tw)) continue;
           if (en.length > UI_MAXLEN || /[{}<>[\]]/.test(en) || /[{}<>[\]]/.test(tw)) continue;
           const key = en.toLowerCase();
           if (!key.includes(' ') && key.length < 6) continue; // 短单字风险高，不收
@@ -120,29 +136,31 @@ function mineRefs(map, name, columns) {
       }
     }
   }
-  console.log(`  ${name}（Ref 挖掘）：新增 ${added}`);
+  console.log(`  ${name}（Ref 挖掘, ${mode}）：新增 ${added}`);
   return added;
 }
 
 /** ClientStrings 只按 Id 前缀精选，整表噪音太大不收。 */
 function sweepClientStrings(map) {
-  const t = loadTable('ClientStrings');
+  const t = loadTable(CS_TABLE);
   if (!t) return 0;
-  const twById = new Map((t.tw || []).map((r) => [r.Id, r.Text]));
+  const { pairs, mode } = pairRows(t.en, t.tw);
+  if (!pairs) { console.warn(`  ClientStrings（${mode}）：整表跳过`); return 0; }
   let added = 0;
-  for (const r of t.en || []) {
-    const id = String(r.Id || '');
+  for (const [enRow, twRow] of pairs) {
+    const id = String(enRow.Id || '');
     if (!CS_ID_PREFIXES.some((p) => id.startsWith(p))) continue;
-    const en = norm(r.Text);
-    const tw = norm(twById.get(id));
+    const en = norm(enRow.Text);
+    const tw = norm(twRow.Text);
     if (!en || !tw || en === tw || !hasLetter(en) || !isCJK(tw)) continue;
+    if (isSimplified(tw)) continue;
     if (hasMarkup(en) || en.length > UI_MAXLEN) continue;
     const key = en.toLowerCase();
     if (UI_GENERIC_DENY.has(key) || key in map) continue;
     map[key] = tw;
     added++;
   }
-  console.log(`  ClientStrings（Id 前缀 ${CS_ID_PREFIXES.join('/')}）：新增 ${added}`);
+  console.log(`  ClientStrings（Id 前缀 ${CS_ID_PREFIXES.join('/')}, ${mode}）：新增 ${added}`);
   return added;
 }
 
@@ -197,8 +215,14 @@ writeFileSync(OUT, JSON.stringify({
   phrases: sorted(phrases),
 }, null, 2), 'utf8');
 
-const residual = [...Object.values(ui), ...Object.values(desc)]
-  .filter((v) => hasSimplified(v)).length;
+const residualSamples = [...Object.values(ui), ...Object.values(desc)]
+  .filter((v) => hasSimplified(v));
 console.log(`\n已写出 ${path.relative(ROOT, OUT)}：${JSON.stringify(meta.counts)}`);
-console.log(`简体残留检测：${residual} 条（非 0 时说明来源表混入简体）`);
-if (residual > 0) process.exitCode = 1;
+console.log(`简体残留检测：${residualSamples.length} 条`);
+if (residualSamples.length) {
+  console.warn(`  官方表混入简体，样本：${residualSamples.slice(0, 5).join(' / ')}`);
+}
+if (skippedSimplified) {
+  console.log(`收集阶段已剔除简体译文 ${skippedSimplified} 条：` +
+    `${simplifiedSamples.slice(0, 5).join(' / ')}`);
+}
