@@ -32,41 +32,54 @@ const data = {
 };
 
 // 用无浏览器 stub 载入真实翻译引擎，保证覆盖率算法与线上一致。
-const noop = () => {};
-const sandbox = {
-  console: { log: noop, warn: noop, error: noop },
-  setTimeout, clearTimeout, navigator: {},
-  fetch: async () => ({ ok: true, json: async () => ({}) }),
-  MutationObserver: class { observe() {} disconnect() {} },
-  document: { readyState: 'loading', addEventListener: noop, body: null },
-  chrome: {
-    runtime: { getURL: (p) => p, onMessage: { addListener: noop } },
-    storage: { onChanged: { addListener: noop }, local: { get: (_k, cb) => cb({}), set: noop } },
-  },
-};
-sandbox.window = sandbox;
-vm.createContext(sandbox);
-vm.runInContext(fs.readFileSync(path.join(ROOT, 'content', 'translator.js'), 'utf8'), sandbox, {
-  filename: 'translator.js',
-});
-sandbox.__p2fDebug.buildIndexes(data);
-const translate = sandbox.__p2fDebug.translate;
+// 数据仓库只托管词条、不含扩展源码（content/translator.js）→ 跳过覆盖率，
+// 其余稽核（冲突 / 缺口 / 统计）照常产出，绝不因缺少扩展源码而中断构建。
+const enginePath = path.join(ROOT, 'content', 'translator.js');
+let translate = null;
+if (fs.existsSync(enginePath)) {
+  try {
+    const noop = () => {};
+    const sandbox = {
+      console: { log: noop, warn: noop, error: noop },
+      setTimeout, clearTimeout, navigator: {},
+      fetch: async () => ({ ok: true, json: async () => ({}) }),
+      MutationObserver: class { observe() {} disconnect() {} },
+      document: { readyState: 'loading', addEventListener: noop, body: null },
+      chrome: {
+        runtime: { getURL: (p) => p, onMessage: { addListener: noop } },
+        storage: { onChanged: { addListener: noop }, local: { get: (_k, cb) => cb({}), set: noop } },
+      },
+    };
+    sandbox.window = sandbox;
+    vm.createContext(sandbox);
+    vm.runInContext(fs.readFileSync(enginePath, 'utf8'), sandbox, { filename: 'translator.js' });
+    sandbox.__p2fDebug.buildIndexes(data);
+    translate = sandbox.__p2fDebug.translate;
+  } catch (err) {
+    console.warn(`翻译引擎载入失败，跳过覆盖率计算：${err.message}`);
+    translate = null;
+  }
+} else {
+  console.warn('未找到 content/translator.js（数据仓库模式）：跳过覆盖率计算，其余稽核照常');
+}
 
 const corpus = read('tools/update/corpus.json', { routes: {} });
-const coverage = { routes: {}, total: 0, translated: 0, pct: 0, misses: [] };
-for (const [route, strings] of Object.entries(corpus.routes || {})) {
-  let hit = 0;
-  const routeMisses = [];
-  for (const s of strings) {
-    if (translate(s)) hit++;
-    else routeMisses.push(s);
+const coverage = { routes: {}, total: 0, translated: 0, pct: 0, misses: [], skipped: !translate };
+if (translate) {
+  for (const [route, strings] of Object.entries(corpus.routes || {})) {
+    let hit = 0;
+    const routeMisses = [];
+    for (const s of strings) {
+      if (translate(s)) hit++;
+      else routeMisses.push(s);
+    }
+    coverage.routes[route] = { total: strings.length, translated: hit, pct: hit / strings.length };
+    coverage.total += strings.length;
+    coverage.translated += hit;
+    coverage.misses.push(...routeMisses.map((s) => ({ route, text: s })));
   }
-  coverage.routes[route] = { total: strings.length, translated: hit, pct: hit / strings.length };
-  coverage.total += strings.length;
-  coverage.translated += hit;
-  coverage.misses.push(...routeMisses.map((s) => ({ route, text: s })));
+  coverage.pct = coverage.total ? coverage.translated / coverage.total : 0;
 }
-coverage.pct = coverage.total ? coverage.translated / coverage.total : 0;
 
 // 冲突：人工词条与官方新译对同一 EN key 给出不同中文。
 const conflicts = [];
@@ -174,11 +187,15 @@ const outDir = path.join(here, 'reports');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'latest.json'), JSON.stringify(report, null, 2), 'utf8');
 
-console.log(`覆盖率：${coverage.translated}/${coverage.total} = ${(coverage.pct * 100).toFixed(1)}%`);
-for (const [route, v] of Object.entries(coverage.routes)) {
-  console.log(`  ${route}: ${v.translated}/${v.total} (${(v.pct * 100).toFixed(0)}%)`);
+if (coverage.skipped) {
+  console.log('覆盖率：已跳过（无 content/translator.js，仅在扩展仓库本地运行）');
+} else {
+  console.log(`覆盖率：${coverage.translated}/${coverage.total} = ${(coverage.pct * 100).toFixed(1)}%`);
+  for (const [route, v] of Object.entries(coverage.routes)) {
+    console.log(`  ${route}: ${v.translated}/${v.total} (${(v.pct * 100).toFixed(0)}%)`);
+  }
+  for (const m of coverage.misses) console.log(`  ✗ [${m.route}] ${m.text}`);
 }
-for (const m of coverage.misses) console.log(`  ✗ [${m.route}] ${m.text}`);
 console.log(`冲突 ${conflicts.length} 条 / 站点自有词条 ${missing.length} 条 / 未接入字段 ${gaps.length} 个 / 未接入整表 ${tableGaps.length} 张`);
 for (const c of conflicts.slice(0, 20)) console.log(`  ! ${c.en}: ${c.manual} ↔ ${c.official}`);
 console.log(`报告：${path.relative(ROOT, path.join(outDir, 'latest.json'))}`);
