@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "patch": "1.0.0.4.2",
-    "generatedAt": "2026-12-15T01:36:43.126Z",
+    "patch": "1.0.0.4.3",
+    "generatedAt": "2026-12-16T02:19:15.562Z",
     "source": "PoE2 stat_descriptions .csd, zh-TW preserved as-is"
   },
   "count": 30611,
