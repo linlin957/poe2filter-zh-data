@@ -1,11 +1,11 @@
 {
   "_meta": {
-    "patch": "1.0.0.4.3",
-    "generatedAt": "2026-12-17T00:03:00.294Z",
+    "patch": "1.0.0.5",
+    "generatedAt": "2026-12-17T05:50:02.181Z",
     "source": "PoE2 stat_descriptions .csd, zh-TW preserved as-is"
   },
-  "count": 30611,
-  "buckets": 30455,
+  "count": 30587,
+  "buckets": 30431,
   "templates": {
     "Attack damage of this skill is {}% of Default Attack Damage": [
       {
@@ -9283,12 +9283,6 @@
         "zh": "於譫妄迷霧中擊殺的傳奇怪物有機率掉落增幅情感： 人形怪物有{0}%機率掉落增幅液態憂鬱 野獸怪物有{1}%機率掉落增幅液態蔑視 創造物怪物有{2}%機率掉落增幅液態怨恨"
       }
     ],
-    "Rare Monster Packs in Desert Areas have a {}% increased chance to have an Additional Rare Monster": [
-      {
-        "en": "Rare Monster Packs in Desert Areas have a {0}% increased chance to have an Additional Rare Monster",
-        "zh": "增加{0}%沙漠區域中的稀有怪物群擁有一名額外稀有怪物的機率"
-      }
-    ],
     "{}% chance Alchemy Orbs drop as base Regal Orbs in Desert Areas": [
       {
         "en": "{0}% chance Alchemy Orbs drop as base Regal Orbs in Desert Areas",
@@ -17563,6 +17557,12 @@
       {
         "en": "{0}% reduced Quantity of Tablets found for each Tablet affecting Map area",
         "zh": "地圖區域每被一個碑牌影響，即減少{0}%找到的碑牌數量"
+      }
+    ],
+    "Rare Monster Packs in Desert Areas have a {}% increased chance to have an Additional Rare Monster": [
+      {
+        "en": "Rare Monster Packs in Desert Areas have a {0}% increased chance to have an Additional Rare Monster",
+        "zh": "增加{0}%沙漠區域中的稀有怪物群擁有一名額外稀有怪物的機率"
       }
     ],
     "Magic Monster Packs have {}% chance to have an additional Modifier": [
@@ -30719,18 +30719,6 @@
         "zh": "被輔助的技能會保留等同於{0}%基礎精魂保留 的最大生命百分比"
       }
     ],
-    "{}% increased Skill Speed while total Affinity is over {}": [
-      {
-        "en": "{0}% increased Skill Speed while total Affinity is over 250",
-        "zh": "當總親和超過250時，增加{0}%技能速度"
-      }
-    ],
-    "{}% reduced Skill Speed while total Affinity is over {}": [
-      {
-        "en": "{0}% reduced Skill Speed while total Affinity is over 250",
-        "zh": "當總親和超過250時，減少{0}%技能速度"
-      }
-    ],
     "Supported Skills become usable after you have moved {} metres\\nSupported Skills become unusable again after use": [
       {
         "en": "Supported Skills become usable after you have moved {0} metres\\nSupported Skills become unusable again after use",
@@ -41291,12 +41279,6 @@
         "zh": "你對釘身的敵人造成的流血會加劇"
       }
     ],
-    "{}% increased Effect of Arcane Surge on you per ten percent missing Mana": [
-      {
-        "en": "{0}% increased Effect of Arcane Surge on you per ten percent missing Mana",
-        "zh": "每損失10%魔力，增加{0}%你身上的秘能波動效果"
-      }
-    ],
     "{}% more Armour from Equipped Boots while you have a Totem": [
       {
         "en": "{0}% more Armour from Equipped Boots while you have a Totem",
@@ -41385,18 +41367,6 @@
       {
         "en": "Skeletal Minions you would create instead grant you Umbral Souls for each Minion you would have created",
         "zh": "每有一個你本來會創造的召喚物，你可創造的骷髏召喚物改為賦予你幽暗之魂"
-      }
-    ],
-    "Spells which do not already consume Power Charges consume a Power Charge if able to deal {}% more Damage": [
-      {
-        "en": "Spells which do not already consume Power Charges consume a Power Charge if able to deal {0}% more Damage",
-        "zh": "原先不會消耗暴擊球的法術若允許，則會消耗一顆暴擊球並造成{0}%更多傷害"
-      }
-    ],
-    "Spells which do not already consume Power Charges consume a Power Charge if able to deal {}% less Damage": [
-      {
-        "en": "Spells which do not already consume Power Charges consume a Power Charge if able to deal {0}% less Damage",
-        "zh": "原先不會消耗暴擊球的法術若允許，則會消耗一顆暴擊球並造成{0}%更少傷害"
       }
     ],
     "Your Strikes are Vampirically Boosted once every {} seconds": [
@@ -41691,12 +41661,6 @@
         "zh": "你所創造的痕跡有{0}%機率賦予其效果兩次"
       }
     ],
-    "Enemy Critical Hit Chance against you is Unlucky": [
-      {
-        "en": "Enemy Critical Hit Chance against you is Unlucky",
-        "zh": "敵人對你的暴擊率不幸"
-      }
-    ],
     "Your Hits are Crushing Blows": [
       {
         "en": "Your Hits are Crushing Blows",
@@ -41803,12 +41767,6 @@
       {
         "en": "You discovered Maligaro's Workshop and stole the Black Venom, granting:",
         "zh": "你發現了馬雷葛蘿的作坊並竊取了黑色毒液，獲得了："
-      }
-    ],
-    "{}% of Elemental Damage is taken from Mana before Life": [
-      {
-        "en": "{0}% of Elemental Damage is taken from Mana before Life",
-        "zh": "承受的{0}%元素傷害在減少生命之前會先減少魔力"
       }
     ],
     "{} to Limit for Elemental Skills": [
@@ -62099,6 +62057,18 @@
         "zh": "幽影擁有{0}最大生命"
       }
     ],
+    "{}% increased Skill Speed while total Affinity at least {}": [
+      {
+        "en": "{0}% increased Skill Speed while total Affinity at least 250",
+        "zh": "當總親和超過250時，增加{0}%技能速度"
+      }
+    ],
+    "{}% reduced Skill Speed while total Affinity at least {}": [
+      {
+        "en": "{0}% reduced Skill Speed while total Affinity at least 250",
+        "zh": "當總親和超過250時，減少{0}%技能速度"
+      }
+    ],
     "This Skill's cooldown recovers while you have Stealth": [
       {
         "en": "This Skill's cooldown recovers while you have Stealth",
@@ -73385,138 +73355,6 @@
         "zh": "無法擊中，但會視同擊中的穿刺目標{0}次"
       }
     ],
-    "Normal monsters grant {} additional Strike\\nMagic monsters grant {} additional Strike\\nRare and Unique monsters grant {} additional Strike": [
-      {
-        "en": "Normal monsters grant {0} additional Strike\\nMagic monsters grant {1} additional Strike\\nRare and Unique monsters grant {2} additional Strike",
-        "zh": "普通怪物會賦予{0}次額外打擊\\n魔法怪物會賦予{1}次額外打擊\\n稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strike": [
-      {
-        "en": "Normal monsters grant {0} additional Strike",
-        "zh": "普通怪物會賦予{0}次額外打擊"
-      }
-    ],
-    "Magic monsters grant {} additional Strike": [
-      {
-        "en": "Magic monsters grant {1} additional Strike",
-        "zh": "魔法怪物會賦予{1}次額外打擊"
-      }
-    ],
-    "Rare and Unique monsters grant {} additional Strike": [
-      {
-        "en": "Rare and Unique monsters grant {2} additional Strike",
-        "zh": "稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strike Magic monsters grant {} additional Strike Rare and Unique monsters grant {} additional Strike": [
-      {
-        "en": "Normal monsters grant {0} additional Strike Magic monsters grant {1} additional Strike Rare and Unique monsters grant {2} additional Strike",
-        "zh": "普通怪物會賦予{0}次額外打擊 魔法怪物會賦予{1}次額外打擊 稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strike\\nMagic monsters grant {} additional Strike\\nRare and Unique monsters grant {} additional Strikes": [
-      {
-        "en": "Normal monsters grant {0} additional Strike\\nMagic monsters grant {1} additional Strike\\nRare and Unique monsters grant {2} additional Strikes",
-        "zh": "普通怪物會賦予{0}次額外打擊\\n魔法怪物會賦予{1}次額外打擊\\n稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Rare and Unique monsters grant {} additional Strikes": [
-      {
-        "en": "Rare and Unique monsters grant {2} additional Strikes",
-        "zh": "稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strike Magic monsters grant {} additional Strike Rare and Unique monsters grant {} additional Strikes": [
-      {
-        "en": "Normal monsters grant {0} additional Strike Magic monsters grant {1} additional Strike Rare and Unique monsters grant {2} additional Strikes",
-        "zh": "普通怪物會賦予{0}次額外打擊 魔法怪物會賦予{1}次額外打擊 稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strike\\nMagic monsters grant {} additional Strikes\\nRare and Unique monsters grant {} additional Strikes": [
-      {
-        "en": "Normal monsters grant {0} additional Strike\\nMagic monsters grant {1} additional Strikes\\nRare and Unique monsters grant {2} additional Strikes",
-        "zh": "普通怪物會賦予{0}次額外打擊\\n魔法怪物會賦予{1}次額外打擊\\n稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Magic monsters grant {} additional Strikes": [
-      {
-        "en": "Magic monsters grant {1} additional Strikes",
-        "zh": "魔法怪物會賦予{1}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strike Magic monsters grant {} additional Strikes Rare and Unique monsters grant {} additional Strikes": [
-      {
-        "en": "Normal monsters grant {0} additional Strike Magic monsters grant {1} additional Strikes Rare and Unique monsters grant {2} additional Strikes",
-        "zh": "普通怪物會賦予{0}次額外打擊 魔法怪物會賦予{1}次額外打擊 稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strikes\\nMagic monsters grant {} additional Strike\\nRare and Unique monsters grant {} additional Strike": [
-      {
-        "en": "Normal monsters grant {0} additional Strikes\\nMagic monsters grant {1} additional Strike\\nRare and Unique monsters grant {2} additional Strike",
-        "zh": "普通怪物會賦予{0}次額外打擊\\n魔法怪物會賦予{1}次額外打擊\\n稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strikes": [
-      {
-        "en": "Normal monsters grant {0} additional Strikes",
-        "zh": "普通怪物會賦予{0}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strikes Magic monsters grant {} additional Strike Rare and Unique monsters grant {} additional Strike": [
-      {
-        "en": "Normal monsters grant {0} additional Strikes Magic monsters grant {1} additional Strike Rare and Unique monsters grant {2} additional Strike",
-        "zh": "普通怪物會賦予{0}次額外打擊 魔法怪物會賦予{1}次額外打擊 稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strikes\\nMagic monsters grant {} additional Strike\\nRare and Unique monsters grant {} additional Strikes": [
-      {
-        "en": "Normal monsters grant {0} additional Strikes\\nMagic monsters grant {1} additional Strike\\nRare and Unique monsters grant {2} additional Strikes",
-        "zh": "普通怪物會賦予{0}次額外打擊\\n魔法怪物會賦予{1}次額外打擊\\n稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strikes Magic monsters grant {} additional Strike Rare and Unique monsters grant {} additional Strikes": [
-      {
-        "en": "Normal monsters grant {0} additional Strikes Magic monsters grant {1} additional Strike Rare and Unique monsters grant {2} additional Strikes",
-        "zh": "普通怪物會賦予{0}次額外打擊 魔法怪物會賦予{1}次額外打擊 稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strikes\\nMagic monsters grant {} additional Strikes\\nRare and Unique monsters grant {} additional Strike": [
-      {
-        "en": "Normal monsters grant {0} additional Strikes\\nMagic monsters grant {1} additional Strikes\\nRare and Unique monsters grant {2} additional Strike",
-        "zh": "普通怪物會賦予{0}次額外打擊\\n魔法怪物會賦予{1}次額外打擊\\n稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strikes Magic monsters grant {} additional Strikes Rare and Unique monsters grant {} additional Strike": [
-      {
-        "en": "Normal monsters grant {0} additional Strikes Magic monsters grant {1} additional Strikes Rare and Unique monsters grant {2} additional Strike",
-        "zh": "普通怪物會賦予{0}次額外打擊 魔法怪物會賦予{1}次額外打擊 稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strike\\nMagic monsters grant {} additional Strikes\\nRare and Unique monsters grant {} additional Strike": [
-      {
-        "en": "Normal monsters grant {0} additional Strike\\nMagic monsters grant {1} additional Strikes\\nRare and Unique monsters grant {2} additional Strike",
-        "zh": "普通怪物會賦予{0}次額外打擊\\n魔法怪物會賦予{1}次額外打擊\\n稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strike Magic monsters grant {} additional Strikes Rare and Unique monsters grant {} additional Strike": [
-      {
-        "en": "Normal monsters grant {0} additional Strike Magic monsters grant {1} additional Strikes Rare and Unique monsters grant {2} additional Strike",
-        "zh": "普通怪物會賦予{0}次額外打擊 魔法怪物會賦予{1}次額外打擊 稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strikes\\nMagic monsters grant {} additional Strikes\\nRare and Unique monsters grant {} additional Strikes": [
-      {
-        "en": "Normal monsters grant {0} additional Strikes\\nMagic monsters grant {1} additional Strikes\\nRare and Unique monsters grant {2} additional Strikes",
-        "zh": "普通怪物會賦予{0}次額外打擊\\n魔法怪物會賦予{1}次額外打擊\\n稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
-    "Normal monsters grant {} additional Strikes Magic monsters grant {} additional Strikes Rare and Unique monsters grant {} additional Strikes": [
-      {
-        "en": "Normal monsters grant {0} additional Strikes Magic monsters grant {1} additional Strikes Rare and Unique monsters grant {2} additional Strikes",
-        "zh": "普通怪物會賦予{0}次額外打擊 魔法怪物會賦予{1}次額外打擊 稀有和傳奇怪物會賦予{2}次額外打擊"
-      }
-    ],
     "Base Zone radius@{}m": [
       {
         "en": "Base Zone radius@{0}m",
@@ -77395,12 +77233,6 @@
       {
         "en": "Normal and Magic monsters grant {0} Power Charges Rare monsters grant {1} Power Charges Unique monsters grant {2} Power Charges",
         "zh": "普通和魔法怪物賦予{0}顆暴擊球 稀有怪物賦予{1}顆暴擊球 傳奇怪物賦予{2}顆暴擊球"
-      }
-    ],
-    "Kinetic Overload always Light Stuns": [
-      {
-        "en": "Kinetic Overload always Light Stuns",
-        "zh": "動能過載總是會輕微暈眩"
       }
     ],
     "Deals {}% more Damage per {}% Heavy Stun buildup on you": [
@@ -125515,6 +125347,12 @@
         "zh": "受清晰影響時，你身上的秘能波動效果減少{0}%"
       }
     ],
+    "{}% increased Effect of Arcane Surge on you per ten percent missing Mana": [
+      {
+        "en": "{0}% increased Effect of Arcane Surge on you per ten percent missing Mana",
+        "zh": "每損失10%魔力，增加{0}%你身上的秘能波動效果"
+      }
+    ],
     "Arcane Surge grants more Life Regeneration Rate instead of Mana Regeneration Rate": [
       {
         "en": "Arcane Surge grants more Life Regeneration Rate instead of Mana Regeneration Rate",
@@ -126537,6 +126375,18 @@
       {
         "en": "Gloves you equip have their Base Type transformed to Fists of Stone while equipped, and their Explicit Modifiers are transformed into more powerful related Modifiers",
         "zh": "你所裝備的手套在裝備時會將其基底轉化為磐石之拳，且其 其固定詞綴會轉化為更加強大的相關詞綴"
+      }
+    ],
+    "Spells which do not already consume Power Charges consume a Power Charge if able to deal {}% more Damage": [
+      {
+        "en": "Spells which do not already consume Power Charges consume a Power Charge if able to deal {0}% more Damage",
+        "zh": "原先不會消耗暴擊球的法術若允許，則會消耗一顆暴擊球並造成{0}%更多傷害"
+      }
+    ],
+    "Spells which do not already consume Power Charges consume a Power Charge if able to deal {}% less Damage": [
+      {
+        "en": "Spells which do not already consume Power Charges consume a Power Charge if able to deal {0}% less Damage",
+        "zh": "原先不會消耗暴擊球的法術若允許，則會消耗一顆暴擊球並造成{0}%更少傷害"
       }
     ],
     "Slams destroy Corpses to create Blood Ground that deals {}% of the Corpse's maximum Life as Physical Damage per second": [
@@ -137533,6 +137383,12 @@
         "zh": "對受招架敵人的暴擊率視為帶來厄運"
       }
     ],
+    "Enemy Critical Hit Chance against you is Unlucky": [
+      {
+        "en": "Enemy Critical Hit Chance against you is Unlucky",
+        "zh": "敵人對你的暴擊率不幸"
+      }
+    ],
     "{}% increased Critical Damage Bonus per {} current Life": [
       {
         "en": "{0}% increased Critical Damage Bonus per 50 current Life",
@@ -142555,6 +142411,12 @@
       {
         "en": "Evasion Rating also grants Elemental Damage reduction",
         "zh": "閃避值也會賦予元素傷害減免"
+      }
+    ],
+    "{}% of Elemental Damage is taken from Mana before Life": [
+      {
+        "en": "{0}% of Elemental Damage is taken from Mana before Life",
+        "zh": "承受的{0}%元素傷害在減少生命之前會先減少魔力"
       }
     ],
     "Elemental Damage from your Hits is Resisted by the enemy's lowest Elemental Resistance": [
@@ -172405,12 +172267,6 @@
       {
         "en": "{0}% chance to Recover 10% of maximum Mana when you use a Skill while affected by Clarity",
         "zh": "被清晰影響下使用技能時，有{0}%機率恢復10%最大魔力"
-      }
-    ],
-    "Every {} seconds, Recover {} Life for every {} Life Recovery per second from Regeneration": [
-      {
-        "en": "Every 4 seconds, Recover 4 Life for every {0} Life Recovery per second from Regeneration",
-        "zh": "每4秒，根據每{0}每秒回復的生命恢復4生命"
       }
     ],
     "Recover {}% Life when you Kill an Enemy with a Critical Hit": [
