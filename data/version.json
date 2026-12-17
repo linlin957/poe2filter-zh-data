@@ -1,14 +1,14 @@
 {
-  "build": 1797387555668,
+  "build": 1797465780422,
   "patch": "1.0.0.4.3",
-  "generatedAt": "2026-12-16T02:19:15.668Z",
+  "generatedAt": "2026-12-17T00:03:00.422Z",
   "files": {
     "data/generated/official.json": {
-      "sha256": "1a0bf380a8a3d6587520ea97ec253ccb2ec76a9a617eb38485da6514896ca5b1",
+      "sha256": "349e4e90c9f8b462d96b41f3e87bbf0572151574b3479fb74ef488a2b1ee4661",
       "size": 3574750
     },
     "data/generated/stats.json": {
-      "sha256": "994ca583ec1244684278a15112ab3ea727d85976ae6baa5f1783acf9afd871dd",
+      "sha256": "348c8d39948cfe44fa543f733f762b1413debbc821394c630fdc7ff5ddc267bb",
       "size": 7005932
     }
   }

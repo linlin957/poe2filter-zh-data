@@ -1,16 +1,16 @@
 {
   "patch": "1.0.0.4.3",
-  "schemaDigest": "sha256:dcb5091a2ce1b23fd54658c2ae78b588c7cb502151581e567002657edbe18643",
-  "checkedAt": "2026-12-16T02:18:29.876Z",
+  "schemaDigest": "sha256:b7b9b258b4eab7631890c5d75814ca0b4b25aaea7470f6549ee0fbad80e0006c",
+  "checkedAt": "2026-12-17T00:02:24.541Z",
   "changed": true,
   "forced": false,
   "reasons": [
-    "patch 升级 1.0.0.4.2 → 1.0.0.4.3"
+    "schema 指纹变化"
   ],
   "previous": {
-    "patch": "1.0.0.4.2",
+    "patch": "1.0.0.4.3",
     "schemaDigest": "sha256:dcb5091a2ce1b23fd54658c2ae78b588c7cb502151581e567002657edbe18643",
-    "checkedAt": "2026-12-15T01:35:53.518Z"
+    "checkedAt": "2026-12-16T02:18:29.876Z"
   },
   "sources": {
     "patch": "https://poe-versions.obsoleet.org",
