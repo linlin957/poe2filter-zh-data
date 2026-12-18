@@ -1,21 +1,20 @@
 {
-  "startedAt": "2026-12-17T12:58:58.497Z",
-  "patch": "1.0.0.5.2",
+  "startedAt": "2026-12-18T05:18:36.730Z",
+  "patch": "1.0.0.5.3",
   "schemaDigest": "sha256:232de549d8cc2851cd1d96be8591c9316722b0f517d765c6a949d35465ec1623",
   "upstreamChanged": true,
   "reasons": [
-    "patch 升级 1.0.0.5 → 1.0.0.5.2",
-    "schema 指纹变化"
+    "patch 升级 1.0.0.5.2 → 1.0.0.5.3"
   ],
   "force": false,
   "dryRun": false,
-  "buildBefore": 1797486602289,
+  "buildBefore": 1797512380816,
   "steps": [
     "rebuild",
     "host-snapshot"
   ],
-  "buildAfter": 1797512380816,
+  "buildAfter": 1797571157524,
   "publish": true,
-  "reason": "new-build-1797486602289-to-1797512380816",
-  "finishedAt": "2026-12-17T12:59:41.678Z"
+  "reason": "new-build-1797512380816-to-1797571157524",
+  "finishedAt": "2026-12-18T05:19:18.206Z"
 }
